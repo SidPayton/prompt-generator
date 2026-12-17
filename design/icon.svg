@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- App-Symbol: Tinte, Klammern wie die [ labels ] der Marke, gelber Cursor = fertiger Prompt -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#1f2125"/>
+  <g fill="none" stroke="#faf7f1" stroke-width="56" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M372 300 H292 V724 H372"/>
+    <path d="M652 300 H732 V724 H652"/>
+  </g>
+  <rect x="432" y="452" width="160" height="120" fill="#ffcc03"/>
+</svg>

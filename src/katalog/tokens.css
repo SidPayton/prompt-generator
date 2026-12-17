@@ -1,0 +1,253 @@
+/* ACHTUNG: automatisch kopiert aus werkflow-studio-website/src/styles/global.css (Runtime-Tokens)
+   Nicht hier ändern, sondern dort, dann `pnpm katalog`. */
+:root {
+	/* ---------- Farben: Basis ---------- */
+	--paper: #faf7f1; /* Seitenhintergrund, warmes Papier */
+	--paper-deep: #f1ece2; /* Abgesetzte Flächen */
+	--card: #ffffff; /* Kartenflächen */
+	--ink: #1f2125; /* Text, fast schwarz */
+	--ink-70: rgba(31, 33, 37, 0.7);
+	--ink-40: rgba(31, 33, 37, 0.4);
+	--tech: #35688c; /* Stahlblau: Maschine */
+	--tech-soft: #e2ecf3;
+	--line: rgba(31, 33, 37, 0.12);
+	--dot: rgba(31, 33, 37, 0.06);
+	--glass: rgba(255, 255, 255, 0.58);
+	--glass-border: rgba(255, 255, 255, 0.78);
+	--node-top: #ffffff;
+	--node-bottom: #f0ebe1;
+	--block-bg: #1f2125; /* Dunkle Blöcke (Credo, machine.world) */
+	--block-fg: #faf7f1;
+	--footer-bg: rgba(255, 255, 255, 0.4);
+
+	/* ---------- Gelb-Skala (Logo-Farbe, Akzent Mensch) ---------- */
+	--yellow-d3: #8c6a00; /* Textstufe auf hellem Grund (WCAG ~5:1) */
+	--yellow-d2: #b98f00;
+	--yellow-d1: #e0b100;
+	--yellow: #ffcc03; /* Basis */
+	--yellow-l1: #ffd633;
+	--yellow-l2: #ffdd5c;
+	--yellow-l3: #ffe57f;
+	--yellow-l4: #ffefa6;
+	--yellow-l5: #fff6c8;
+	--yellow-l6: #fffbe2;
+
+	/* ---------- Stahlblau-Skala (Akzent Maschine) ---------- */
+	--steel-d3: #182f40;
+	--steel-d2: #224259;
+	--steel-d1: #2b5573;
+	--steel: #35688c; /* Basis */
+	--steel-l1: #4a7ba0;
+	--steel-l2: #6b94b3;
+	--steel-l3: #8fb4d4; /* Tech-Akzent im Dark Mode */
+	--steel-l4: #b4cce0;
+	--steel-l5: #d3e2ed;
+	--steel-l6: #e2ecf3;
+
+	/* ---------- Akzent Gelb ----------
+	   Regel: Auf hellem Grund ist Gelb FLÄCHE, nie Schrift — Marker-Swipes,
+	   gefüllte Chips, Unterstreichungen tragen das Gelb, der Text darauf
+	   ist Ink (--on-accent). Gelb als Textfarbe (--accent-text) ist nur
+	   auf dunklen Flächen erlaubt (Credo, Dark Mode, Fotos). */
+	--human: var(--yellow);
+	--human-soft: #fff3c4;
+	--accent-text: var(--yellow);
+	/* Jan-Entscheidung 03.08.2026: Gelb auf dunklen Flächen ist jetzt überall das
+	   echte Logo-Gelb (--yellow / #ffcc03). Der frühere hellere Ton #ffd84d wirkte
+	   „verweicht". --human trägt auf Dunkel mit ~9,9:1 gut. */
+	--accent-dark: var(--yellow);
+	--on-accent: #1f2125; /* Text auf Gelb: IMMER Tinte */
+	/* Handgemalte Markerfläche: gefräste Ränder aus einer feTurbulence-
+	   Verzerrung, an den kurzen Seiten ausgefranst. Als Maske auf eine
+	   Volltonfläche gelegt (siehe .hand-note). Ein Token, damit derselbe
+	   Strich überall gleich sitzt. */
+	--marker-maske: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='90' preserveAspectRatio='none'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.13' numOctaves='2' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='19'/%3E%3C/filter%3E%3Cpath d='M13,46 Q9,15 30,13 L291,9 Q313,12 308,46 Q312,78 289,80 L27,83 Q8,74 13,46 Z' fill='%23fff' filter='url(%23m)'/%3E%3C/svg%3E");
+
+	/* ---------- Form ---------- */
+	--r-human: 28px; /* Cards, Bilder, große Flächen */
+	--r-pill: 999px; /* Primäre Buttons, Tags */
+	--r-machine: 4px; /* Technische Elemente, Inputs */
+	--r-tick: 2px; /* Mono-Chips */
+	--r-node: 4px; /* Workflow-Nodes */
+	--r-elbow: 24px; /* Eckenradius orthogonaler Flow-Linien */
+
+	/* ---------- Schatten: Interface schwebt weich, nur Nodes hart ---------- */
+	--shadow-soft: 0 20px 60px -20px rgba(31, 33, 37, 0.18);
+	--shadow-hard: 10px 12px 8px rgba(31, 33, 37, 0.2);
+	/* Beim Drücken RÜCKT DER SCHATTEN NÄHER, er wandert nicht mit. Der Node
+	   fährt um 2/3 nach unten, der Versatz geht von 6/7 auf 4/4 zurück —
+	   in Summe bleibt der Schatten an derselben Stelle auf der Platine
+	   liegen und der Spalt schließt sich. Ein mitwandernder Schatten hieße:
+	   die Lichtquelle bewegt sich. Es bewegt sich aber der Node. */
+	--shadow-hard-press: 4px 4px 4px rgba(31, 33, 37, 0.24);
+	--shadow-node: 6px 7px 6px rgba(31, 33, 37, 0.22), var(--kante-licht);
+
+	/* ---------- Ebenen im Papier (DESIGN-RULES §6.2) ----------
+	   --elev-2 ist --shadow-soft (Hover-Zustand), --elev-3 der Schatten der
+	   Glas-Pille. --shadow-soft bleibt als Alias bestehen.
+
+	   --elev-1 war früher ein EINZELNER Schatten mit -22px Spread. Der starke
+	   negative Spread zog den 44px-Blur so eng zusammen, dass eine harte Bande
+	   knapp unter der Karte stand — sie las sich wie ein zweiter Rahmen, nicht
+	   wie Tiefe. Jetzt zwei Lagen: eine feine Kontaktlage direkt an der Kante
+	   und eine weiche, breit auslaufende Umgebungslage. So schwebt das Papier,
+	   statt umrandet zu sein — dieselbe Logik wie --shadow-soft, nur flacher. */
+	--elev-0: none;
+	--elev-1:
+		0 1px 2px rgba(31, 33, 37, 0.04),
+		0 10px 30px -12px rgba(31, 33, 37, 0.16);
+	--elev-2: var(--shadow-soft);
+	--elev-3: 0 12px 40px -18px rgba(31, 33, 37, 0.25);
+
+	/* ---------- Material: erhaben & vertieft (DESIGN-RULES §6.3) ----------
+	   Erhaben = Lichtkante oben + Schatten unten (steckte bisher fest in
+	   --shadow-node).
+
+	   Vertieft = GEPRÄGT, nicht gelocht: die Mulde behält die Farbe ihrer
+	   Fläche, die Tiefe entsteht allein aus dem Licht. Drei Lagen von oben
+	   nach unten: scharfe Lippe an der Kante, weicher Schatten der Nahwand,
+	   Lichtkante an der Fernwand unten. Ein Loch (dunklere Füllung) wäre ein
+	   Materialwechsel — eine Prägung ist dasselbe Papier, nur verformt. */
+	--kante-licht: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	/* Die Lichtkante gehört dem Material, nicht dem Modus. Kippt eine Fläche
+	   auf die andere Farbe um (invertierender Button), kippt die Kante mit —
+	   sonst steht die 0.9-Kante des Papiers als weißer Strich auf Schwarz. */
+	--kante-licht-invers: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+	/* Erhabene STEUERELEMENTE brauchen einen eigenen, engen Schatten.
+	   --elev-1 ist ein Kartenschatten (44px weich) und verpufft an einem
+	   Button: nah am Rand dicht, nach unten kurz auslaufend. */
+	--erhaben-schatten:
+		0 1px 1px rgba(31, 33, 37, 0.07),
+		0 2px 4px -1px rgba(31, 33, 37, 0.12),
+		0 6px 12px -6px rgba(31, 33, 37, 0.16);
+	/* Zwischenstufe für den Hover: der Finger nähert sich, die Fläche gibt
+	   schon etwas nach. Nicht flach — nur weniger hoch. */
+	--erhaben-schatten-nah:
+		0 1px 1px rgba(31, 33, 37, 0.06),
+		0 1px 2px -1px rgba(31, 33, 37, 0.1),
+		0 3px 6px -4px rgba(31, 33, 37, 0.12);
+	--well-bg: transparent;
+	/* Wandung: 0.48 = 3.02:1 (WCAG 1.4.11). Niedriger lässt die Prägung
+	   tiefer wirken, kostet aber die erkennbare Feldbegrenzung. */
+	--well-kante: rgba(31, 33, 37, 0.12);
+	--well-shadow:
+		inset 0 1px 0 rgba(31, 33, 37, 0.3),
+		inset 4px 5px 8px -3px rgba(31, 33, 37, 0.24),
+		inset -3px -4px 8px -3px rgba(255, 255, 255, 0.95),
+		inset 0 0 0 1px var(--well-kante);
+	/* Marke des markierten Menüeintrags: unser Gelb, in beiden Modi.
+	   Jan-Entscheidung 29.07.2026 nach Vorlage der Messwerte — hell nur
+	   1.28:1 gegen die Karte, dieselbe bewusste Ausnahme wie der gelbe
+	   Fokusring (§13.9). Eine dunklere Stufe (--yellow-d2, 3.00:1) wäre
+	   WCAG-konform, war Jan aber zu wenig Gelb. Nicht „korrigieren". */
+	--menue-marke: var(--human);
+
+	/* ---------- Abstände (8er-Raster) ---------- */
+	--s1: 8px;
+	--s2: 16px;
+	--s3: 24px;
+	--s4: 40px;
+	--s5: 64px;
+	--s6: 104px;
+
+	/* ---------- Texturen ---------- */
+	--dot-size: 26px;
+	--grain-opacity: 0.04;
+
+	/* ---------- Zustände (geschlossene Palette) ---------- */
+	--error: #e8603c;
+	--error-soft: #fbe7df;
+	--success: #35688c;
+	--success-soft: #e2ecf3;
+	--warning: #ffcc03;
+	--warning-text: #8c6a00;
+	--focus: var(--tech); /* Fokus-Ring: 2px, offset 2px */
+	--touch-min: 44px;
+
+	/* ---------- Motion: Mensch schwingt aus, Maschine ist präzise ---------- */
+	--ease-human: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-machine: cubic-bezier(0.4, 0, 0.2, 1);
+	--dur-fast: 120ms;
+	--dur-med: 300ms;
+	--dur-slow: 700ms;
+
+	/* ---------- Seitentinte: die unverschiebbare Kopie ----------
+	   Dunkle Blöcke schatten --ink & Co. lokal um (siehe „Dunkle Blöcke"
+	   weiter unten). Helle Flächen INNERHALB eines solchen Blocks — der
+	   weiße Maschinen-Button im dunklen Hero — holen sich hierüber die
+	   Tinte der Seite zurück. Diese Kopie wird nie überschrieben.
+	   Sie steht am Ende des Blocks, damit sie den fertigen Wert sieht. */
+	--ink-seite: var(--ink);
+	--ink-70-seite: var(--ink-70);
+	--ink-40-seite: var(--ink-40);
+	--line-seite: var(--line);
+	--tech-seite: var(--tech);
+}
+
+html[data-mode='dark'] {
+	--paper: #211e1a;
+	--paper-deep: #2a2622;
+	--card: #2b2723;
+	--ink: #f4efe6;
+	--ink-70: rgba(244, 239, 230, 0.72);
+	--ink-40: rgba(244, 239, 230, 0.45);
+	--tech: var(--steel-l3);
+	--tech-soft: rgba(143, 180, 212, 0.16);
+	--line: rgba(244, 239, 230, 0.14);
+	--dot: rgba(255, 255, 255, 0.05);
+	--glass: rgba(33, 30, 26, 0.55);
+	--glass-border: rgba(255, 255, 255, 0.12);
+	--node-top: #332e28;
+	--node-bottom: #262220;
+	--block-bg: #171512;
+	--block-fg: #f4efe6;
+	--footer-bg: rgba(255, 255, 255, 0.03);
+	--human-soft: color-mix(in srgb, var(--human) 14%, transparent);
+	--accent-text: var(--accent-dark);
+	--shadow-soft: 0 20px 60px -20px rgba(0, 0, 0, 0.55);
+	--shadow-hard: 10px 12px 8px rgba(0, 0, 0, 0.5);
+	--shadow-hard-press: 4px 4px 4px rgba(0, 0, 0, 0.56);
+	--shadow-node: 6px 7px 6px rgba(0, 0, 0, 0.5), var(--kante-licht);
+	/* Dunkel: Tiefe kommt aus der Flächenhelligkeit, der Schatten verankert nur.
+	   Zweilagig wie im Hellmodus, damit auch hier keine Bande entsteht. */
+	--elev-1:
+		0 1px 2px rgba(0, 0, 0, 0.4),
+		0 10px 30px -12px rgba(0, 0, 0, 0.5);
+	--elev-3: 0 12px 40px -18px rgba(0, 0, 0, 0.6);
+	--kante-licht: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	/* Dunkel dreht sich das Paar um: invertiert wird die Fläche hell und
+	   verträgt die kräftige Kante. */
+	--kante-licht-invers: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	--erhaben-schatten:
+		0 1px 1px rgba(0, 0, 0, 0.45),
+		0 2px 5px -1px rgba(0, 0, 0, 0.5),
+		0 8px 16px -8px rgba(0, 0, 0, 0.55);
+	--erhaben-schatten-nah:
+		0 1px 1px rgba(0, 0, 0, 0.4),
+		0 1px 2px -1px rgba(0, 0, 0, 0.45),
+		0 4px 8px -5px rgba(0, 0, 0, 0.5);
+	/* Dunkel trägt der Schatten kaum — dort macht die untere Lichtkante
+	   den Großteil der Tiefenwirkung, sie ist entsprechend kräftiger. */
+	--well-bg: transparent;
+	/* Dunkel muss die Wandung HELLER sein als die Fläche. 0.34 = 3.03:1. */
+	--well-kante: rgba(255, 255, 255, 0.1);
+	/* --menue-marke bleibt dunkel wie hell var(--human) — hier trägt es
+	   9,80:1 gegen die Karte und ist ohnehin die beste Wahl. */
+	--well-shadow:
+		inset 0 1px 0 rgba(0, 0, 0, 0.7),
+		inset 4px 5px 9px -3px rgba(0, 0, 0, 0.62),
+		inset -3px -4px 8px -3px rgba(255, 255, 255, 0.07),
+		inset 0 0 0 1px var(--well-kante);
+	--grain-opacity: 0.05;
+	--error: #f2917a;
+	--error-soft: rgba(242, 145, 122, 0.14);
+	--success: #8fb4d4;
+	--success-soft: rgba(143, 180, 212, 0.16);
+	--warning-text: #ffd84d;
+}
+
+:root {
+	--font-display: 'Bricolage Grotesque Variable', 'Bricolage Fallback', 'Arial Black', Arial, sans-serif;
+	--font-body: 'Instrument Sans Variable', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', Consolas, 'Courier New', monospace;
+}

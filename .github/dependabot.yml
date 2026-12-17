@@ -1,0 +1,17 @@
+# Wöchentlich nach Updates schauen. Sicherheits-Updates kommen sofort.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      tauri: { patterns: ['@tauri-apps/*'] }
+      svelte: { patterns: ['svelte', 'svelte-check', '@sveltejs/*'] }
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule: { interval: weekly }
+    groups:
+      tauri: { patterns: ['tauri*'] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

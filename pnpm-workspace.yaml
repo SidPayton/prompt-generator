@@ -1,0 +1,12 @@
+# Kein Monorepo. Die Datei trägt nur Einstellungen für pnpm.
+packages:
+  - '.'
+
+# CVE-2026-140097 (Vite-Dev-Server, kritisch): nie eine ältere Vite-Version zulassen,
+# auch nicht als Unterabhängigkeit.
+overrides:
+  vite: '>=8.4.4'
+
+# Installationsskripte nur für ausdrücklich freigegebene Pakete.
+onlyBuiltDependencies:
+  - esbuild
