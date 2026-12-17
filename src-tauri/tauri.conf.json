@@ -50,7 +50,18 @@
         "name": "Prompt-Generator-Datei",
         "description": "Vorlagen, Flows und Prompts für den Prompt-Generator",
         "role": "Editor",
-        "mimeType": "application/json"
+        "rank": "Owner",
+        "mimeType": "application/vnd.werkflow.prompt+json",
+        "contentTypes": [
+          "studio.werkflow.prompt"
+        ],
+        "exportedType": {
+          "identifier": "studio.werkflow.prompt",
+          "conformsTo": [
+            "public.json",
+            "public.data"
+          ]
+        }
       }
     ]
   }
