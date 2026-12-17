@@ -61,15 +61,18 @@
 	z-index: 0;
 	color: var(--on-accent);
 }
+/* Derselbe handgemalte Markerstrich wie .hand-note auf der Webseite:
+   Volltongelb unter der Maske --marker-maske, die Ränder franst sie aus. */
 .pg .swipe::before {
 	content: "";
 	position: absolute;
-	left: -.08em;
-	right: -.1em;
-	top: .18em;
-	bottom: .04em;
+	left: -.16em;
+	right: -.2em;
+	top: .1em;
+	bottom: -.02em;
 	background: var(--human);
-	border-radius: 6px 14px 8px 12px;
+	-webkit-mask: var(--marker-maske) center / 100% 100% no-repeat;
+	mask: var(--marker-maske) center / 100% 100% no-repeat;
 	transform: rotate(-1.2deg);
 	z-index: -1;
 }

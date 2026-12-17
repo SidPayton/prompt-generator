@@ -3,6 +3,7 @@
  * Das zod-Schema gilt beim Speichern im Editor und beim Import von Dateien.
  */
 import { z } from 'zod';
+import { BILD_MAX, BILD_MUSTER } from './bilder';
 import type { AppFall } from './katalog';
 import { vorgabeVon } from './katalog';
 import { jetzt, neueId } from './speicher.svelte';
@@ -10,7 +11,14 @@ import type { BausteinRoh, EigeneVorlage } from './typen';
 import { kopie } from './zustand';
 
 const text = (max: number) => z.string().max(max);
-const option = z.object({ t: text(200).min(1, 'Jede Option braucht eine Anzeige'), p: text(600).optional(), ex: text(400).optional(), v: text(200).optional(), g: text(80).optional() });
+const option = z.object({
+	t: text(200).min(1, 'Jede Option braucht eine Anzeige'),
+	p: text(600).optional(),
+	ex: text(400).optional(),
+	v: text(200).optional(),
+	g: text(80).optional(),
+	bild: z.string().max(BILD_MAX, 'Ein Bild ist zu groß').regex(BILD_MUSTER, 'Ein Bild hat ein unbekanntes Format').optional(),
+});
 
 export const bausteinSchema = z
 	.object({

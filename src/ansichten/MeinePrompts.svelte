@@ -12,6 +12,7 @@
 	import type { GespeicherterPrompt } from '../lib/typen';
 	import { kopie } from '../lib/zustand';
 	import { teilen } from '../lib/austausch';
+	import { sucheOeffnen } from '../lib/palette.svelte';
 
 	let filter = $state('');
 	const liste = $derived(
@@ -46,7 +47,10 @@
 
 <div class="pg liste-ansicht">
 	<div class="wrap">
-		<Kopf label="meine prompts" titel="Meine Prompts">Gespeicherte Auswahlen zum Wiederverwenden. Darunter die zuletzt kopierten Prompts.</Kopf>
+		<Kopf label="meine prompts" titel="Meine Prompts">Ausgefüllte Generatoren, die du gespeichert hast. Ein Klick öffnet sie mit genau dieser Auswahl. Darunter die zuletzt kopierten Prompts.</Kopf>
+		<div class="leiste-oben">
+			<button type="button" class="knopf" onclick={() => sucheOeffnen('neu')}>+ Neuer Prompt</button>
+		</div>
 
 		<section class="group">
 			<div class="zeilen-kopf">
@@ -84,7 +88,7 @@
 			{:else if filter.trim()}
 				<p class="empty">Kein gespeicherter Prompt passt zu „{filter.trim()}“.</p>
 			{:else}
-				<p class="empty">Noch nichts gespeichert. Im Generator gibt es dafür den Knopf „Speichern“.</p>
+				<p class="empty">Noch nichts gespeichert. Leg mit „+ Neuer Prompt“ los, oder nutz im Generator den Knopf „Speichern“.</p>
 			{/if}
 		</section>
 

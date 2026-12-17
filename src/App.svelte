@@ -14,6 +14,9 @@
 	import MeinePrompts from './ansichten/MeinePrompts.svelte';
 	import VorlageEditor from './ansichten/VorlageEditor.svelte';
 	import Vorlagen from './ansichten/Vorlagen.svelte';
+	import Ueber from './ansichten/Ueber.svelte';
+	import Start from './komponenten/Start.svelte';
+	import Einfuehrung from './komponenten/Einfuehrung.svelte';
 	import { meldung } from './lib/meldung.svelte';
 	import { navi, zurueck } from './lib/navi.svelte';
 	import { db, status } from './lib/speicher.svelte';
@@ -21,15 +24,16 @@
 	import { aufEreignis, aufGeoeffneteDateien, befehl, ENDUNG } from './lib/plattform';
 	import { oeffneSchluessel } from './lib/oeffnen';
 	import { onMount } from 'svelte';
+	import { palette, sucheOeffnen, sucheSchliessen } from './lib/palette.svelte';
 
-	let paletteOffen = $state(false);
 	let ziehtDatei = $state(false);
+	let startZeigen = $state(true);
 
 	onMount(() => {
 		aufGeoeffneteDateien((inhalt) => importText(inhalt));
 		// Aus dem Schnellfenster gewählt
 		aufEreignis<string>('oeffnen', (s) => {
-			paletteOffen = false;
+			sucheSchliessen();
 			oeffneSchluessel(s);
 		});
 		befehl('kuerzel_setzen', { kuerzel: db.einstellungen.kuerzel }).catch(() => {});
@@ -54,7 +58,8 @@
 		const mod = e.metaKey || e.ctrlKey;
 		if (mod && e.key.toLowerCase() === 'k') {
 			e.preventDefault();
-			paletteOffen = !paletteOffen;
+			if (palette.modus) sucheSchliessen();
+			else sucheOeffnen();
 		} else if (mod && e.key === '[') {
 			e.preventDefault();
 			zurueck();
@@ -75,7 +80,7 @@
 {@html SVG_DEFS}
 
 <div class="app">
-	<Seitenleiste onsuche={() => (paletteOffen = true)} />
+	<Seitenleiste onsuche={() => sucheOeffnen()} />
 	<main class="inhalt" id="inhalt">
 		{#if status.fehler}
 			<p class="fehlerzeile" role="alert">{status.fehler}</p>
@@ -94,14 +99,17 @@
 				{:else if a.art === 'flow'}<FlowEditor id={a.id} />
 				{:else if a.art === 'ablauf'}<FlowAblauf id={a.id} />
 				{:else if a.art === 'einstellungen'}<Einstellungen />
+				{:else if a.art === 'ueber'}<Ueber />
 				{/if}
 			{/key}
 		{/if}
 	</main>
 </div>
 
-{#if paletteOffen}<Palette onclose={() => (paletteOffen = false)} />{/if}
+{#if palette.modus}<Palette modus={palette.modus} onclose={sucheSchliessen} />{/if}
 <Dialoge />
+{#if startZeigen}<Start onfertig={() => (startZeigen = false)} />
+{:else if status.bereit && !db.einstellungen.einfuehrung}<Einfuehrung />{/if}
 {#if ziehtDatei}
 	<div class="ablage" aria-hidden="true"><p>Loslassen, um die <code>.{ENDUNG}</code>-Datei zu importieren</p></div>
 {/if}

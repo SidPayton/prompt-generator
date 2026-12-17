@@ -7,6 +7,7 @@
 	import { befehl, darstellungSetzen, dateiSpeichern, istApp, oeffnen, type Darstellung } from '../lib/plattform';
 	import { db } from '../lib/speicher.svelte';
 	import { STAND } from '../katalog/daten';
+	import { gehe } from '../lib/navi.svelte';
 
 	const DARSTELLUNG: [Darstellung, string][] = [
 		['hell', 'Hell'],
@@ -60,7 +61,7 @@
 		</section>
 
 		{#if istApp}
-			<section class="einst">
+			<section class="einst" data-tour="kuerzel">
 				<h2>Schnellsuche</h2>
 				<p>Mit diesem Tastenkürzel öffnest du die Suche über allen Programmen, auch wenn das Fenster versteckt ist.</p>
 				<div class="segment" role="radiogroup" aria-label="Tastenkürzel">
@@ -86,13 +87,19 @@
 		</section>
 
 		<section class="einst">
+			<h2>Einführung</h2>
+			<p>Die kurze Führung durch die App vom ersten Start: wie du Fälle findest, Prompts zusammenklickst und Eigenes anlegst.</p>
+			<button type="button" class="knopf zweit" onclick={() => (db.einstellungen.einfuehrung = false)}>Einführung noch einmal ansehen</button>
+		</section>
+
+		<section class="einst">
 			<h2>Über die App</h2>
 			<dl class="fakten">
 				<dt>Version</dt><dd>{version}{istApp ? '' : ' (Vorschau im Browser)'}</dd>
 				<dt>Katalog</dt><dd>{STAND}</dd>
 				<dt>Daten</dt><dd>Kein Konto, keine Statistik. Die App fragt nur nach Updates.</dd>
 			</dl>
-			<button type="button" class="reset" onclick={() => oeffnen('https://werkflow.studio/werkzeuge/prompt-generator/')}>[ werkflow.studio ]</button>
+			<button type="button" class="reset" onclick={() => gehe({ art: 'ueber' })}>[ gebaut von werkflow studio → ]</button>
 		</section>
 	</div>
 </div>

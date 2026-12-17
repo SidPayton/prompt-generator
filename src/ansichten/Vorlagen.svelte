@@ -12,11 +12,11 @@
 <div class="pg liste-ansicht">
 	<div class="wrap">
 		<Kopf label="meine vorlagen" titel="Eigene Vorlagen">
-			Baue dir eigene Anwendungsfälle mit Bausteinen, so wie die eingebauten. Am schnellsten geht es über „Als eigene Vorlage kopieren“
+			Eigene Anwendungsfälle mit eigenen Bausteinen und Optionen, so wie die eingebauten. Sie stehen danach in der Bibliothek. Am schnellsten geht es über „Als eigene Vorlage kopieren“
 			in einem vorhandenen Fall.
 		</Kopf>
-		<div class="leiste-oben">
-			<button type="button" class="knopf" onclick={() => gehe({ art: 'vorlage', id: 'neu' })}>+ Neue Vorlage</button>
+		<div class="leiste-oben" data-tour="vorlage-anlegen">
+			<button type="button" class="knopf" data-tour="neue-vorlage" onclick={() => gehe({ art: 'vorlage', id: 'neu' })}>+ Neue Vorlage</button>
 			<button type="button" class="knopf zweit" onclick={() => gehe({ art: 'bibliothek' })}>Fall zum Kopieren suchen</button>
 			<button type="button" class="knopf zweit" onclick={importDatei}>Datei importieren</button>
 		</div>

@@ -10,7 +10,8 @@
 	import type { Snippet } from 'svelte';
 	import { DATEN, SCHALTER, STAND, TOOLS } from '../katalog/daten';
 	import { offen as offenListe, promptHTML, promptText, wert, type Zustand } from '../katalog/prompt';
-	import { FREI, vorschau } from '../katalog/vorschau';
+	import { FREI } from '../katalog/vorschau';
+	import { hatBild, optionVorschau } from '../lib/bilder';
 	import { katName, type AppFall } from '../lib/katalog';
 	import { kopieren } from '../lib/plattform';
 	import { melden } from '../lib/meldung.svelte';
@@ -51,7 +52,7 @@
 		return b.t === 'one' ? s === i : b.t === 'multi' ? (s as Set<number | 'own'>).has(i) : false;
 	};
 	const hinweis = (b: B) => (b.t === 'multi' ? 'mehrere möglich' : b.t === 'one' && !b.pflicht ? 'optional' : '');
-	const sichtbar = (b: B) => !!b.o?.some((o) => o.v);
+	const sichtbar = (b: B) => !!b.o?.some(hatBild);
 	/** Optionen hinter „+ n weitere“: gewählte bleiben immer sichtbar. */
 	const versteckt = (b: B, i: number) => !!b.zeige && !mehrOffen[b.id] && i >= b.zeige && !an(b, i);
 	const versteckte = (b: B) => (b.zeige && b.o && b.o.length > b.zeige ? b.o.filter((_, i) => versteckt(b, i)).length : 0);
@@ -130,7 +131,7 @@
 									onclick={() => waehlen(b, i)}
 								>
 									{#if vis}
-										{@const pv = o.v ? vorschau(o.v) : undefined}
+										{@const pv = optionVorschau(o)}
 										<span class="pv">
 											{#if pv?.bild}
 												<img src={pv.bild} alt="" width="240" height="160" loading="lazy" class:ganz={pv.ganz} />

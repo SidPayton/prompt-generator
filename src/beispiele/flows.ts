@@ -15,7 +15,7 @@ export const BEISPIEL_FLOWS: Flow[] = [
 		kurz: 'Unternehmen recherchieren, Gespräch vorbereiten, Agenda schicken',
 		felder: [
 			{ id: 'firma', l: 'Unternehmen', ph: 'zum Beispiel Stadtwerke Musterstadt', ziele: [{ schritt: 's1', baustein: 'firma' }, { schritt: 's2', baustein: 'mit' }] },
-			{ id: 'ziel', l: 'Ziel des Termins', ph: 'zum Beispiel Auftrag für das Sommerfest gewinnen', ziele: [{ schritt: 's2', baustein: 'ziel' }, { schritt: 's3', baustein: 'anlass' }] },
+			{ id: 'ziel', l: 'Ziel des Termins', ph: 'zum Beispiel Rahmenvertrag für die Wartung gewinnen', ziele: [{ schritt: 's2', baustein: 'ziel' }, { schritt: 's3', baustein: 'anlass' }] },
 		],
 		schritte: [
 			{ id: 's1', quelle: { art: 'fall', id: 'firma' }, titel: 'Unternehmen recherchieren', zustand: Z({ anlass: 0, inhalt: [0, 1, 2, 4] }), ergebnisEinfuegen: false },
@@ -29,7 +29,7 @@ export const BEISPIEL_FLOWS: Flow[] = [
 		id: 'b-praesi',
 		name: 'Präsentation von Null',
 		kurz: 'Erst recherchieren, dann die Folien bauen lassen',
-		felder: [{ id: 'thema', l: 'Thema', ph: 'zum Beispiel Besucherlenkung auf Stadtfesten', ziele: [{ schritt: 's1', baustein: 'thema' }, { schritt: 's2', baustein: 'thema' }] }],
+		felder: [{ id: 'thema', l: 'Thema', ph: 'zum Beispiel Homeoffice-Regeln in kleinen Unternehmen', ziele: [{ schritt: 's1', baustein: 'thema' }, { schritt: 's2', baustein: 'thema' }] }],
 		schritte: [
 			{ id: 's1', quelle: { art: 'fall', id: 'recherche' }, titel: 'Thema recherchieren', notiz: 'Am besten mit tiefer Recherche in ChatGPT oder Gemini.', zustand: Z({ tiefe: 1, form: 1 }), ergebnisEinfuegen: false },
 			{ id: 's2', quelle: { art: 'fall', id: 'pptx' }, titel: 'Folien erstellen', notiz: 'Neuer Chat in Claude, das baut die PowerPoint-Datei. Füge die Recherche unten ein.', zustand: Z({ anzahl: 2, extra: [0, 1] }), ergebnisEinfuegen: true },
@@ -64,25 +64,12 @@ export const BEISPIEL_FLOWS: Flow[] = [
 		name: 'Social-Media-Post mit Bild',
 		kurz: 'Text für LinkedIn und das passende Bild',
 		felder: [
-			{ id: 'thema', l: 'Worum es geht', ph: 'zum Beispiel Stadtfest mit 40.000 Gästen sicher begleitet', ziele: [{ schritt: 's1', baustein: 'thema' }] },
-			{ id: 'motiv', l: 'Bildmotiv', ph: 'zum Beispiel Team in Warnwesten vor der Bühne, abends', ziele: [{ schritt: 's2', baustein: 'motiv' }] },
+			{ id: 'thema', l: 'Worum es geht', ph: 'zum Beispiel neues Büro in Leipzig eröffnet', ziele: [{ schritt: 's1', baustein: 'thema' }] },
+			{ id: 'motiv', l: 'Bildmotiv', ph: 'zum Beispiel das Team stößt im neuen Büro an, helles Tageslicht', ziele: [{ schritt: 's2', baustein: 'motiv' }] },
 		],
 		schritte: [
 			{ id: 's1', quelle: { art: 'fall', id: 'social' }, titel: 'Post schreiben', zustand: Z({ plattform: 0, ziel: 0, extra: [0, 2] }), ergebnisEinfuegen: false },
 			{ id: 's2', quelle: { art: 'fall', id: 'bild' }, titel: 'Bild erzeugen', notiz: 'Für Bilder ChatGPT oder Gemini nehmen. Claude erzeugt keine Bilder.', zustand: Z({ wofuer: 1, format: 1, ohne: [0, 1, 3] }), ergebnisEinfuegen: false },
-		],
-		erstellt: STAND,
-		geaendert: STAND,
-	},
-	{
-		id: 'b-sicherheit',
-		name: 'Sicherheitskonzept-Abschnitt',
-		kurz: 'Gliederung ableiten, Gefährdungen prüfen, Rückfragen an Behörden',
-		felder: [{ id: 'veranst', l: 'Veranstaltung', ph: 'zum Beispiel Stadtfest Musterstadt, 3 Tage, 40.000 Gäste', ziele: [{ schritt: 's2', baustein: 'veranst' }] }],
-		schritte: [
-			{ id: 's1', quelle: { art: 'fall', id: 'sk-gliederung' }, titel: 'Gliederung und Textbausteine', notiz: 'Nur im Business-Konto mit Auftragsverarbeitungsvertrag, oder Namen vorher durch Platzhalter ersetzen.', zustand: Z(), ergebnisEinfuegen: false },
-			{ id: 's2', quelle: { art: 'fall', id: 'sk-sparring' }, titel: 'Gefährdungen durchsprechen', zustand: Z({ fokus: [0, 1, 3] }), ergebnisEinfuegen: false },
-			{ id: 's3', quelle: { art: 'fall', id: 'sk-mail' }, titel: 'Rückfragen an die Behörde', notiz: 'Im selben Chat weiter, dann greift die KI die offenen Punkte auf.', zustand: Z({ an: 0, punkt: 'Die offenen Punkte aus dem Gefährdungs-Sparring, die wir mit der Behörde klären müssen.' }), ergebnisEinfuegen: false },
 		],
 		erstellt: STAND,
 		geaendert: STAND,

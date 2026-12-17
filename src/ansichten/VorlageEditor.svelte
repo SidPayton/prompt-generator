@@ -11,7 +11,8 @@
 	import { melden } from '../lib/meldung.svelte';
 	import { gehe } from '../lib/navi.svelte';
 	import { db, jetzt } from '../lib/speicher.svelte';
-	import type { BausteinRoh, EigeneVorlage } from '../lib/typen';
+	import type { BausteinRoh, EigeneVorlage, OptionRoh } from '../lib/typen';
+	import { BEISPIELBILDER, bildVerkleinern, optionVorschau } from '../lib/bilder';
 	import { bausteinId, neueVorlage, pruefen } from '../lib/vorlagen';
 	import { kopie } from '../lib/zustand';
 
@@ -52,6 +53,40 @@
 		db.vorlagen = db.vorlagen.filter((v) => v.id !== e.id);
 		db.favoriten = db.favoriten.filter((f) => f !== `vorlage:${e.id}`);
 		gehe({ art: 'vorlagen' }, true);
+	}
+
+	/* ---------- Bilder an Optionen ---------- */
+	let bildFuer: OptionRoh | undefined = $state();
+	let bildFehler = $state('');
+	let beispieleOffen = $state(false);
+	function bildPanel(o: OptionRoh) {
+		bildFehler = '';
+		beispieleOffen = false;
+		bildFuer = bildFuer === o ? undefined : o;
+	}
+	async function bildHochladen(o: OptionRoh, ev: Event) {
+		const feld = ev.target as HTMLInputElement;
+		const datei = feld.files?.[0];
+		feld.value = '';
+		if (!datei) return;
+		bildFehler = '';
+		try {
+			o.bild = await bildVerkleinern(datei);
+			delete o.v;
+			bildFuer = undefined;
+		} catch (err) {
+			bildFehler = err instanceof Error ? err.message : String(err);
+		}
+	}
+	function beispielWaehlen(o: OptionRoh, v: string) {
+		o.v = v;
+		delete o.bild;
+		bildFuer = undefined;
+	}
+	function bildWeg(o: OptionRoh) {
+		delete o.v;
+		delete o.bild;
+		bildFuer = undefined;
 	}
 
 	/* ---------- Bausteine ---------- */
@@ -107,7 +142,7 @@
 			<form class="ed" onsubmit={(ev) => (ev.preventDefault(), speichern())}>
 				<section class="ed-block">
 					<h2 class="label">[ grunddaten ]</h2>
-					<label class="ed-feld"><span>Name</span><input class="field" bind:value={e.name} placeholder="zum Beispiel Angebot für Stadtfeste" required /></label>
+					<label class="ed-feld"><span>Name</span><input class="field" bind:value={e.name} placeholder="zum Beispiel Angebot für Wartungsverträge" required /></label>
 					<label class="ed-feld"><span>Kurzbeschreibung</span><input class="field" bind:value={e.kurz} placeholder="Eine Zeile, steht auf der Karte" /></label>
 					<div class="ed-zwei">
 						<label class="ed-feld">
@@ -126,7 +161,7 @@
 							</select>
 						</label>
 						{#if eigeneKat}
-							<label class="ed-feld"><span>Name der Kategorie</span><input class="field" bind:value={e.kat} placeholder="zum Beispiel Einsatzplanung" /></label>
+							<label class="ed-feld"><span>Name der Kategorie</span><input class="field" bind:value={e.kat} placeholder="zum Beispiel Kundenservice" /></label>
 						{/if}
 					</div>
 					<label class="ed-feld">
@@ -184,12 +219,51 @@
 							{#if b.o}
 								<div class="ed-optionen">
 									{#each b.o as o, j (o)}
+										{@const pv = optionVorschau(o)}
 										<div class="ed-option">
+											<button
+												type="button"
+												class="ed-bild"
+												class:leer={!pv}
+												aria-expanded={bildFuer === o}
+												aria-label={pv ? `Bild von Option ${o.t} ändern` : `Bild zu Option ${o.t} hinzufügen`}
+												title={pv ? 'Bild ändern' : 'Bild hinzufügen'}
+												onclick={() => bildPanel(o)}
+											>
+												{#if pv?.bild}<img src={pv.bild} alt="" />
+												{:else if pv?.html}<span class="pv">{@html pv.html}</span>
+												{:else}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="m4 18 5-5 4 4 3-3 4 4"></path></svg>{/if}
+											</button>
 											<input class="field" bind:value={o.t} placeholder="Anzeige" aria-label={`Option ${j + 1}`} />
 											<input class="field" bind:value={() => o.p ?? '', (v) => (o.p = v || undefined)} placeholder="Text im Prompt, wenn anders" aria-label={`Option ${j + 1}: Text im Prompt`} />
 											<button type="button" class="mini" disabled={j === 0} onclick={() => verschieben(b.o!, j, j - 1)} aria-label="Nach oben">↑</button>
 											<button type="button" class="mini weg" disabled={b.o.length < 2} onclick={() => b.o!.splice(j, 1)} aria-label={`Option ${o.t} entfernen`}>✕</button>
 										</div>
+										{#if bildFuer === o}
+											<div class="ed-bildwahl">
+												<div class="ed-bildwahl-kopf">
+													<label class="knopf klein">
+														Eigenes Bild wählen …
+														<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange={(ev) => bildHochladen(o, ev)} />
+													</label>
+													<button type="button" class="knopf zweit klein" aria-expanded={beispieleOffen} onclick={() => (beispieleOffen = !beispieleOffen)}>
+														{beispieleOffen ? 'Beispielbilder ausblenden' : 'Aus den Beispielbildern'}
+													</button>
+													{#if pv}<button type="button" class="knopf zweit klein gefahr" onclick={() => bildWeg(o)}>Bild entfernen</button>{/if}
+												</div>
+												<p class="klein">Das Bild wird auf 240 × 160 Pixel verkleinert und in der Vorlage gespeichert. Es reist beim Teilen als Datei mit.</p>
+												{#if bildFehler}<p class="fehlerzeile-klein" role="alert">{bildFehler}</p>{/if}
+												{#if beispieleOffen}
+													<div class="ed-beispiele" role="group" aria-label="Beispielbilder">
+														{#each BEISPIELBILDER as bb (bb.v)}
+															<button type="button" aria-pressed={o.v === bb.v} aria-label={`Beispielbild ${bb.v}`} onclick={() => beispielWaehlen(o, bb.v)}>
+																<img src={bb.url} alt="" loading="lazy" />
+															</button>
+														{/each}
+													</div>
+												{/if}
+											</div>
+										{/if}
 									{/each}
 									<button type="button" class="knopf zweit klein" onclick={() => b.o!.push({ t: `Option ${b.o!.length + 1}` })}>+ Option</button>
 								</div>

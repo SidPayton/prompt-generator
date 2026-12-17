@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <!-- Menüleisten-Symbol (macOS-Vorlage): nur Schwarz und Transparenz, macOS färbt es wie die anderen Symbole -->
+  <g fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M15 8 H9 V36 H15"/>
+    <path d="M29 8 H35 V36 H29"/>
+  </g>
+  <rect x="17" y="18" width="10" height="8" fill="#000"/>
+</svg>

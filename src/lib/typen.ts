@@ -23,8 +23,11 @@ export interface OptionRoh {
 	t: string;
 	p?: string;
 	ex?: string;
+	/** Schlüssel eines Beispielbilds oder einer gezeichneten Vorschau, etwa „style:aqua“ */
 	v?: string;
 	g?: string;
+	/** eigenes Bild als data-URL, 240 × 160 (siehe lib/bilder.ts) */
+	bild?: string;
 }
 export interface BausteinRoh {
 	id: string;
@@ -123,6 +126,8 @@ export interface Einstellungen {
 	darstellung: Darstellung;
 	/** globales Tastenkürzel für das Schnellfenster */
 	kuerzel: string;
+	/** Einführung beim ersten Start schon gesehen */
+	einfuehrung: boolean;
 }
 
 export interface Daten {

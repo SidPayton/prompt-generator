@@ -121,7 +121,7 @@ export const beschreibung = (p: { vorlagen: unknown[]; flows: unknown[]; prompts
 		.map(([n, e, m]) => `${n} ${n === 1 ? e : m}`)
 		.join(', ') || 'nichts';
 
-/** Dateiname ohne Sonderzeichen, z. B. „angebot-stadtfest.werkflow-prompt“. */
+/** Dateiname ohne Sonderzeichen, z. B. „angebot-wartung.werkflow-prompt“. */
 export const dateiname = (name: string) =>
 	`${
 		name

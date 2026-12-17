@@ -51,6 +51,6 @@ describe('Export und Import', () => {
 		expect(() => lesen('{"format":"werkflow-prompt","version":1,"vorlagen":[{"id":"x"}]}')).toThrow(/beschädigt/);
 	});
 	it('baut saubere Dateinamen', () => {
-		expect(dateiname('Angebot für Stadtfeste!')).toBe('angebot-fuer-stadtfeste.werkflow-prompt');
+		expect(dateiname('Angebot für Wartungsverträge!')).toBe('angebot-fuer-wartungsvertraege.werkflow-prompt');
 	});
 });

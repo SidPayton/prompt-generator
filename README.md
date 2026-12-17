@@ -36,7 +36,7 @@ Der Vite-Server lauscht nur auf `localhost` (siehe `vite.config.ts`). `server.ho
 
 ## Katalog
 
-Die 54 Anwendungsfälle haben eine einzige Quelle: das Webseiten-Repo `werkflow-studio-website`. Nach einer Änderung dort:
+Die 50 Anwendungsfälle haben eine einzige Quelle: das Webseiten-Repo `werkflow-studio-website`. Nach einer Änderung dort:
 
 ```bash
 pnpm katalog

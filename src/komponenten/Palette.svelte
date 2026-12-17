@@ -9,6 +9,9 @@
 	import type { Treffer } from '../lib/suche';
 	import { refSchluessel } from '../lib/typen';
 	import { katName } from '../lib/katalog';
+	import { STARTPUNKTE } from '../katalog/daten';
+	import { melden } from '../lib/meldung.svelte';
+	import type { PaletteModus } from '../lib/palette.svelte';
 
 	interface Props {
 		onclose: () => void;
@@ -16,8 +19,11 @@
 		schnell?: boolean;
 		/** statt selbst zu öffnen; `mod` = mit ⌘ bzw. Strg gedrückt */
 		onwahl?: (t: Treffer, mod: boolean) => void;
+		/** `neu`: nur Fälle und Vorlagen, um einen neuen Prompt zu bauen */
+		modus?: PaletteModus;
 	}
-	let { onclose, schnell = false, onwahl }: Props = $props();
+	let { onclose, schnell = false, onwahl, modus = 'alles' }: Props = $props();
+	const neuerPrompt = $derived(modus === 'neu');
 	let q = $state('');
 	let aktiv = $state(0);
 	let feld: HTMLInputElement | undefined = $state();
@@ -55,7 +61,23 @@
 		return f && { schluessel: s, art: 'flow', id, titel: f.name, kurz: f.kurz, kat: 'Flow' };
 	}
 
-	const liste = $derived(q.trim() ? bestand.suche(q).slice(0, 30) : vorschlag);
+	/** Neuer Prompt ohne Suche: eigene Vorlagen, dann die Startpunkte. */
+	const startpunkte = $derived(
+		[...bestand.eigene.map((f) => `vorlage:${f.id}`), ...STARTPUNKTE.map((id) => `fall:${id}`)]
+			.map(eintrag)
+			.filter((t): t is Treffer => !!t),
+	);
+	const baubar = (t: Treffer) => t.art === 'fall' || t.art === 'vorlage';
+	const liste = $derived(
+		q.trim()
+			? bestand
+					.suche(q)
+					.filter((t) => !neuerPrompt || baubar(t))
+					.slice(0, 30)
+			: neuerPrompt
+				? startpunkte
+				: vorschlag,
+	);
 	$effect(() => {
 		q;
 		aktiv = 0;
@@ -65,8 +87,11 @@
 	function waehlen(t: Treffer | undefined, mod = false) {
 		if (!t) return;
 		if (onwahl) return onwahl(t, mod);
+		// vor onclose merken: danach ist der Modus schon zurückgesetzt
+		const hinweis = neuerPrompt;
 		onclose();
 		oeffneSchluessel(t.schluessel);
+		if (hinweis) melden('[ neuer prompt ] Bausteine wählen, dann „Speichern“');
 	}
 	/** Von außen: Feld leeren und fokussieren (Schnellfenster wird wieder gezeigt). */
 	export function neu() {
@@ -97,14 +122,14 @@
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="pal-grund" class:schnell onclick={onclose}>
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-	<div class="pal" role="dialog" aria-modal="true" aria-label="Suchen" tabindex="-1" onclick={(e) => e.stopPropagation()}>
+	<div class="pal" role="dialog" aria-modal="true" aria-label={neuerPrompt ? 'Neuer Prompt' : 'Suchen'} tabindex="-1" onclick={(e) => e.stopPropagation()}>
 		<div class="pal-feld">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
 			<input
 				bind:this={feld}
 				bind:value={q}
 				onkeydown={taste}
-				placeholder="Fall, Vorlage, Prompt oder Flow suchen"
+				placeholder={neuerPrompt ? 'Was soll rauskommen? Zum Beispiel Mail, Protokoll, Bild' : 'Fall, Vorlage, Prompt oder Flow suchen'}
 				aria-label="Suchen"
 				role="combobox"
 				aria-expanded="true"
@@ -115,7 +140,11 @@
 			/>
 			<kbd>esc</kbd>
 		</div>
-		{#if !q.trim()}<p class="label pal-kopf">[ favoriten, gespeichert, zuletzt benutzt ]</p>{/if}
+		{#if neuerPrompt}
+			<p class="label pal-kopf">[ neuer prompt ] {q.trim() ? 'fälle und eigene vorlagen' : 'eigene vorlagen und gute startpunkte'}</p>
+		{:else if !q.trim()}
+			<p class="label pal-kopf">[ favoriten, gespeichert, zuletzt benutzt ]</p>
+		{/if}
 		<ul id="pal-liste" role="listbox" aria-label="Treffer">
 			{#each liste as t, i (t.schluessel)}
 				<li id={`pal-${i}`} role="option" aria-selected={i === aktiv}>
@@ -132,7 +161,7 @@
 			{/each}
 		</ul>
 		<p class="pal-fuss">
-			<kbd>↑</kbd><kbd>↓</kbd> wählen · <kbd>↵</kbd> öffnen
+			<kbd>↑</kbd><kbd>↓</kbd> wählen · <kbd>↵</kbd> {neuerPrompt ? 'Generator öffnen, dort speichern' : 'öffnen'}
 			{#if schnell}· <kbd>{mac ? '⌘' : 'Strg'}</kbd><kbd>↵</kbd> gespeicherten Prompt kopieren{/if}
 		</p>
 	</div>

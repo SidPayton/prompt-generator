@@ -152,7 +152,10 @@ fn tray_einrichten(app: &AppHandle) -> tauri::Result<()> {
                 }
             }
         });
-    if let Some(icon) = app.default_window_icon() {
+    if cfg!(target_os = "macos") {
+        // Einfarbige Vorlage: macOS färbt sie wie die übrigen Symbole der Menüleiste, hell wie dunkel.
+        tray = tray.icon_templated(tauri::image::Image::from_bytes(include_bytes!("../icons/tray.png"))?);
+    } else if let Some(icon) = app.default_window_icon() {
         tray = tray.icon(icon.clone());
     }
     tray.build(app)?;
@@ -192,7 +195,7 @@ pub fn run() {
             let h = app.handle();
             WebviewWindowBuilder::new(h, "schnell", WebviewUrl::App("index.html?schnell".into()))
                 .title("Schnellsuche")
-                .inner_size(600.0, 460.0)
+                .inner_size(760.0, 560.0)
                 .decorations(false)
                 .resizable(false)
                 .always_on_top(true)

@@ -14,7 +14,8 @@ export type Ansicht =
 	| { art: 'flows' }
 	| { art: 'flow'; id: string }
 	| { art: 'ablauf'; id: string }
-	| { art: 'einstellungen' };
+	| { art: 'einstellungen' }
+	| { art: 'ueber' };
 
 export const navi = $state({ jetzt: { art: 'bibliothek' } as Ansicht, zurueck: [] as Ansicht[] });
 

@@ -16,7 +16,7 @@ export const leer = (): Daten => ({
 	vorlagen: [],
 	flows: [],
 	laeufe: {},
-	einstellungen: { darstellung: 'geraet', kuerzel: 'CommandOrControl+Alt+P' },
+	einstellungen: { darstellung: 'geraet', kuerzel: 'CommandOrControl+Alt+P', einfuehrung: false },
 });
 
 /**

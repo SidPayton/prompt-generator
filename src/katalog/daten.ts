@@ -81,9 +81,7 @@ export const KATEGORIEN: Kategorie[] = [
   { id: 'helfer', name: 'Kleine Helfer bauen', kurz: 'Rechner, Formulare, Skripte · für Fortgeschrittene', profi: true },
 ];
 export const STARTPUNKTE = ['mail', 'pptx', 'protokoll', 'angebote', 'dokument', 'auswerten', 'bild', 'gespraech-vor'];
-export const PAKETE: Kategorie[] = [
-  { id: 'sicherheit', name: 'Sicherheitskonzepte', kurz: 'Für Konzepte zu Großveranstaltungen' },
-];
+export const PAKETE: Kategorie[] = [];
 export const BEREICHE: { id: string; name: string }[] = [
   { id: 'marketing', name: 'Marketing' }, { id: 'vertrieb', name: 'Vertrieb' }, { id: 'personal', name: 'Personal' },
   { id: 'verwaltung', name: 'Verwaltung' }, { id: 'fachlich', name: 'Fachlich' },
@@ -175,7 +173,7 @@ const ROH: RohFall[] = [
   tipp: 'Gib eine ältere Mail von dir als Beispiel mit, dann trifft die KI deinen Ton. Und lies vor dem Senden jede Zahl und jeden Namen selbst nach.',
   start: 'Schreibe eine E-Mail.', b: [
   { id: 'anlass', l: 'Anlass', t: 'one', eigen: true, satz: 'Anlass: {}.', o: ['Anfrage beantworten', 'Angebot nachfassen', 'Termin vereinbaren', 'Rückfrage stellen', 'Absage', 'Beschwerde beantworten', 'Erinnerung an eine Frist', 'Einladung', 'Dank nach einem Projekt', 'Newsletter an Kunden'] },
-  { id: 'an', l: 'An wen', t: 'one', eigen: true, satz: 'Empfänger: {}.', o: ['Kunde', 'Behörde', 'Veranstalter', 'Kollegin', 'Geschäftsführung', 'Lieferant', 'Bewerberin'] },
+  { id: 'an', l: 'An wen', t: 'one', eigen: true, satz: 'Empfänger: {}.', o: ['Kunde', 'Behörde', 'Dienstleister', 'Kollegin', 'Geschäftsführung', 'Lieferant', 'Bewerberin'] },
   { id: 'inhalt', l: 'Was rein soll', t: 'area', satz: 'Diese Punkte sollen rein:\n{}', ph: 'Stichpunkte, zum Beispiel: Termin am 12.3. passt nicht, Vorschlag 14.3., Unterlagen folgen', pflicht: true },
   TON, ANREDE, LAENGE,
   { id: 'extra', l: 'Extras', t: 'multi', satz: 'Außerdem: {}.', o: [{ t: 'Betreff vorschlagen', p: 'schlage eine Betreffzeile vor' }, { t: 'zwei Varianten', p: 'liefere zwei Varianten' }, { t: 'mit Grußformel', p: 'mit passender Grußformel' }] },
@@ -185,13 +183,13 @@ const ROH: RohFall[] = [
   start: 'Schreibe einen Social-Media-Post.', b: [
   { id: 'plattform', l: 'Plattform', t: 'one', satz: 'Plattform: {}.', o: ['LinkedIn', 'Instagram', 'Instagram-Story', 'Facebook', 'WhatsApp-Kanal'] },
   { id: 'ziel', l: 'Ziel', t: 'one', eigen: true, satz: 'Ziel: {}.', o: ['über ein Projekt berichten', 'eine Veranstaltung ankündigen', 'Einblick hinter die Kulissen', 'eine Stelle bewerben', 'einen Tipp teilen'] },
-  { id: 'thema', l: 'Thema', t: 'area', satz: 'Worum es geht:\n{}', ph: 'Zum Beispiel: Wir haben das Stadtfest mit 40.000 Gästen sicher begleitet. Dank an das Team.', pflicht: true },
+  { id: 'thema', l: 'Thema', t: 'area', satz: 'Worum es geht:\n{}', ph: 'Zum Beispiel: Wir haben unser neues Büro in Leipzig eröffnet. Danke an alle, die beim Umzug geholfen haben.', pflicht: true },
   TON, LAENGE,
   { id: 'extra', l: 'Extras', t: 'multi', satz: 'Außerdem: {}.', o: [{ t: 'Hashtags', p: '3 bis 5 passende Hashtags' }, { t: 'Emojis', p: 'sparsam Emojis' }, { t: 'Aufruf am Ende', p: 'ein klarer Aufruf am Ende' }, { t: 'drei Varianten', p: 'liefere drei Varianten' }, { t: 'Bildidee', p: 'schlage ein passendes Bildmotiv vor' }] },
 ] },
 { id: 'stelle', kat: 'schreiben', name: 'Stellenanzeige', kurz: 'Aufgaben, Profil, Angebot', ber: ['personal'], w: W.text, d: 'frei',
   start: 'Schreibe eine Stellenanzeige.', b: [
-  { id: 'stelle', l: 'Stelle', t: 'text', satz: 'Stelle: {}.', ph: 'zum Beispiel Projektleitung Veranstaltungssicherheit, Vollzeit, Berlin', pflicht: true },
+  { id: 'stelle', l: 'Stelle', t: 'text', satz: 'Stelle: {}.', ph: 'zum Beispiel Projektleitung Marketing, Vollzeit, Berlin', pflicht: true },
   { id: 'wer', l: 'Wen wir suchen', t: 'one', eigen: true, satz: 'Zielgruppe: {}.', o: ['Berufseinsteiger', 'erfahrene Fachkräfte', 'Quereinsteiger', 'Studierende, Werkstudium'] },
   { id: 'kanal', l: 'Wo sie erscheint', t: 'one', def: null, satz: 'Erscheint auf: {}.', o: ['eigene Website', 'Jobbörse', 'LinkedIn-Post', 'Aushang'] },
   { id: 'teile', l: 'Abschnitte', t: 'multi', satz: 'Abschnitte: {}.', def: [0, 1, 2, 3], o: ['Über uns', 'Aufgaben', 'Profil', 'Was wir bieten', 'So bewirbst du dich'] },
@@ -212,7 +210,7 @@ const ROH: RohFall[] = [
   start: 'Schreibe einen Text für unsere Website.', b: [
   { id: 'seite', l: 'Seite', t: 'one', satz: 'Seite: {}.', o: ['Startseite', 'Leistungsseite', 'Über uns', 'Referenz oder Fallbeispiel', 'Häufige Fragen'] },
   { id: 'inhalt', l: 'Was rein soll', t: 'area', satz: 'Inhalte:\n{}', ph: 'Was bietet ihr, für wen, was macht euch besonders?', pflicht: true },
-  { id: 'leser', l: 'Wer liest', t: 'one', satz: 'Zielgruppe: {}.', o: ['Veranstalter', 'Kommunen und Behörden', 'Unternehmen', 'Privatleute', 'Bewerberinnen'] },
+  { id: 'leser', l: 'Wer liest', t: 'one', satz: 'Zielgruppe: {}.', o: ['Fachpublikum', 'Kommunen und Behörden', 'Unternehmen', 'Privatleute', 'Bewerberinnen'] },
   TON, ANREDE,
   { id: 'extra', l: 'Extras', t: 'multi', satz: 'Außerdem: {}.', def: [0], o: [{ t: 'Zwischenüberschriften', p: 'mit Zwischenüberschriften' }, { t: 'Suchbegriffe', p: 'baue diese Suchbegriffe natürlich ein: [SUCHBEGRIFFE]' }, { t: 'Seitentitel und Beschreibung', p: 'schlage Seitentitel und Meta-Beschreibung für Google vor' }, { t: 'Aufruf am Ende', p: 'ein klarer Aufruf am Ende, etwa zur Kontaktaufnahme' }] },
 ] },
@@ -234,9 +232,9 @@ const ROH: RohFall[] = [
 { id: 'einfach', kat: 'ueberarbeiten', name: 'Einfache Sprache', kurz: 'Fachtext für Laien verständlich', ber: ['verwaltung', 'marketing'], w: W.text, d: 'frei',
   start: 'Formuliere den folgenden Text verständlicher.', b: [
   { id: 'stufe', l: 'Stufe', t: 'one', satz: 'Stufe: {}.', o: [
-    { t: 'Allgemein verständlich', p: 'allgemein verständlich, für Laien ohne Fachwissen', ex: '„Der Notausgang muss immer frei bleiben, damit alle schnell rauskommen.“' },
-    { t: 'Einfache Sprache', p: 'Einfache Sprache: kurze Sätze, bekannte Wörter', ex: '„Der Notausgang muss immer frei sein. So kommen alle schnell raus.“' },
-    { t: 'Leichte Sprache', p: 'Leichte Sprache nach den Regeln des Netzwerks Leichte Sprache', ex: '„Der Not·ausgang muss frei sein. Dann können alle schnell raus·gehen.“' } ] },
+    { t: 'Allgemein verständlich', p: 'allgemein verständlich, für Laien ohne Fachwissen', ex: '„Bitte zahlen Sie die Rechnung innerhalb von 14 Tagen, sonst kommen Mahngebühren dazu.“' },
+    { t: 'Einfache Sprache', p: 'Einfache Sprache: kurze Sätze, bekannte Wörter', ex: '„Bitte zahlen Sie in 14 Tagen. Sonst kostet es mehr.“' },
+    { t: 'Leichte Sprache', p: 'Leichte Sprache nach den Regeln des Netzwerks Leichte Sprache', ex: '„Bitte bezahlen Sie die Rechnung in 14 Tagen. Sonst müssen Sie mehr Geld bezahlen.“' } ] },
   { id: 'fach', l: 'Fachbegriffe', t: 'one', satz: 'Fachbegriffe: {}.', o: [{ t: 'erklären', p: 'beim ersten Vorkommen kurz erklären' }, { t: 'ersetzen', p: 'durch Alltagswörter ersetzen' }] },
   { id: 'text', l: 'Dein Text', t: 'area', satz: 'Text:\n"""\n{}\n"""', ph: 'Text hier einfügen', pflicht: true },
 ] },
@@ -251,7 +249,7 @@ const ROH: RohFall[] = [
   tipp: 'Aufnahmen nur mit Zustimmung aller Beteiligten. Gemini und ChatGPT nehmen Audiodateien direkt an, bei Claude fügst du ein Transkript ein.',
   start: 'Mach aus der folgenden Grundlage ein Protokoll.', b: [
   { id: 'quelle', l: 'Grundlage', t: 'one', satz: 'Grundlage: {}.', o: ['meine Notizen', 'ein Transkript', { t: 'eine Aufnahme', p: 'die hochgeladene Aufnahme' }] },
-  { id: 'art', l: 'Art', t: 'one', eigen: true, satz: 'Art: {}.', o: ['Besprechung', 'Ortsbegehung', 'Telefonat', 'Abstimmung mit Behörden'] },
+  { id: 'art', l: 'Art', t: 'one', eigen: true, satz: 'Art: {}.', o: ['Besprechung', 'Kundentermin', 'Telefonat', 'Workshop'] },
   { id: 'teile', l: 'Abschnitte', t: 'multi', satz: 'Abschnitte: {}.', def: [0, 1, 2], o: ['Teilnehmende', 'Ergebnisse', 'Aufgaben mit Zuständigen und Frist', 'offene Punkte', 'nächster Termin'] },
   { id: 'form', l: 'Form', t: 'one', satz: 'Form: {}.', o: ['Stichpunkte', 'Fließtext', 'Tabelle'] },
   { id: 'text', l: 'Notizen oder Transkript', t: 'area', satz: 'Grundlage:\n"""\n{}\n"""', ph: 'Notizen oder Transkript hier einfügen. Eine Aufnahme lädst du im Chat hoch.' },
@@ -291,7 +289,7 @@ const ROH: RohFall[] = [
 ], ende: 'Rechne nicht selbst im Kopf. Arbeite mit Formeln, damit ich das Ergebnis in Excel nachprüfen kann.' },
 { id: 'checkliste', kat: 'dateien', name: 'Checkliste oder Formular', kurz: 'zum Abhaken oder Ausfüllen', ber: ['verwaltung', 'fachlich', 'personal'], w: W.datei, d: 'frei',
   start: 'Erstelle eine Checkliste.', b: [
-  { id: 'zweck', l: 'Wofür', t: 'text', satz: 'Zweck: {}.', ph: 'zum Beispiel Aufbau am Veranstaltungstag', pflicht: true },
+  { id: 'zweck', l: 'Wofür', t: 'text', satz: 'Zweck: {}.', ph: 'zum Beispiel erster Arbeitstag neuer Mitarbeitender', pflicht: true },
   { id: 'form', l: 'Form', t: 'one', satz: 'Form: {}.', o: ['Abhakliste', 'Formular zum Ausfüllen', 'Tabelle mit Spalten'] },
   { id: 'nach', l: 'Sortiert nach', t: 'one', satz: 'Sortiert nach: {}.', o: ['zeitlichem Ablauf', 'Zuständigkeit', 'Bereich oder Ort'] },
   { id: 'aus', l: 'Ausgabe', t: 'one', satz: 'Ausgabe: {}.', o: [{ t: 'im Chat', p: 'direkt hier im Chat' }, { t: 'Word-Datei', p: 'als Word-Datei (.docx)' }, { t: 'PDF', p: 'als PDF zum Drucken' }] },
@@ -301,10 +299,10 @@ const ROH: RohFall[] = [
 { id: 'bild', kat: 'bilder', name: 'Bild generieren', kurz: 'Foto, Illustration, 3D, Comic und mehr', ber: ['marketing', 'personal'], w: W.bild, d: 'frei', ohneSchalter: true,
   tipp: 'Nicht alles auswählen, was geht: Motiv, Stil und Format reichen oft. Danach in kleinen Schritten nachbessern, etwa „Gleiches Bild, aber Abendlicht“. Die KI ändert sonst gern mehr als gewünscht.',
   start: 'Erstelle ein Bild.', b: [
-  { id: 'motiv', l: 'Motiv', t: 'area', satz: 'Motiv: {}.', ph: 'Was ist zu sehen? Wer, was, wo? Zum Beispiel: Eine Ordnerin in Warnweste steht am Einlass eines Stadtfests und lächelt.', pflicht: true },
+  { id: 'motiv', l: 'Motiv', t: 'area', satz: 'Motiv: {}.', ph: 'Was ist zu sehen? Wer, was, wo? Zum Beispiel: Eine Floristin steht vor ihrem Blumenladen in einer Altstadtgasse und lächelt.', pflicht: true },
   { id: 'wofuer', l: 'Wofür', t: 'one', def: null, satz: 'Verwendung: {}.', o: ['Website', 'Social-Media-Post', 'Präsentation', 'Flyer oder Plakat', 'Newsletter', 'Stellenanzeige'] },
   { id: 'stil', l: 'Stil', t: 'one', satz: 'Stil: {}.', eph: 'zum Beispiel Kinderbuch-Illustration mit Buntstift', o: STIL_BILD },
-  { id: 'persp', l: 'Perspektive', t: 'one', def: null, satz: 'Perspektive: {}.', zeige: 6, eph: 'zum Beispiel durch das Absperrgitter hindurch', o: [
+  { id: 'persp', l: 'Perspektive', t: 'one', def: null, satz: 'Perspektive: {}.', zeige: 6, eph: 'zum Beispiel durch das Schaufenster hindurch', o: [
     { t: 'Nah\u00ADaufnahme', p: 'Nahaufnahme, Gesicht füllt das Bild', v: 'persp:nah' }, { t: 'Halbnah', p: 'halbnah, Oberkörper', v: 'persp:halb' }, { t: 'Augen\u00ADhöhe', p: 'auf Augenhöhe', v: 'persp:auge' },
     { t: 'Totale', p: 'Totale, ganze Szene mit Umgebung', v: 'persp:total' }, { t: 'Vogel\u00ADperspektive', p: 'Vogelperspektive von schräg oben', v: 'persp:vogel' }, { t: 'Frosch\u00ADperspektive', p: 'Froschperspektive von unten', v: 'persp:frosch' },
     { t: 'Detail', p: 'Detailaufnahme, nur ein kleiner Ausschnitt ganz nah', v: 'persp:detail' }, { t: 'Draufsicht', p: 'Draufsicht senkrecht von oben', v: 'persp:drauf' }, { t: 'Luftbild', p: 'Luftbild aus großer Höhe wie von einer Drohne', v: 'persp:drohne' },
@@ -338,21 +336,21 @@ const ROH: RohFall[] = [
 { id: 'icon', kat: 'bilder', name: 'Icon als SVG', kurz: 'Vektor-Symbol als Code', ber: ['marketing', 'fachlich'], w: W.svg, d: 'frei', ohneSchalter: true,
   tipp: 'Für ein einheitliches Set alle Motive in einem Prompt anfragen. Den Code kannst du in PowerPoint, Word oder Figma einfügen und beliebig vergrößern.',
   start: 'Zeichne ein Icon als SVG-Code.', b: [
-  { id: 'motiv', l: 'Motiv', t: 'text', satz: 'Motiv: {}.', ph: 'zum Beispiel Notausgang, Funkgerät, Absperrgitter', pflicht: true },
+  { id: 'motiv', l: 'Motiv', t: 'text', satz: 'Motiv: {}.', ph: 'zum Beispiel Kalender, Einkaufswagen, Glühbirne', pflicht: true },
   { id: 'anzahl', l: 'Umfang', t: 'one', satz: '{}', o: [{ t: 'ein Icon', p: 'Ein einzelnes Icon.' }, { t: 'ganzes Set', p: 'Ein Set: ein Icon je Motiv, alle in exakt gleicher Optik.' }] },
   { id: 'stil', l: 'Stil', t: 'one', satz: 'Stil: {}.', o: [{ t: 'Linie', p: 'nur Konturlinien (Outline)', v: 'ico:outline' }, { t: 'Gefüllt', p: 'gefüllte Flächen', v: 'ico:filled' }, { t: 'Zweifarbig', p: 'Duotone: Kontur plus helle Füllfarbe', v: 'ico:duo' }] },
   { id: 'strich', l: 'Strichstärke', t: 'one', satz: 'Strichstärke: {}.', o: [{ t: 'fein', p: '1,5 px', v: 'stroke:1.5' }, { t: 'mittel', p: '2 px', v: 'stroke:2.5' }, { t: 'kräftig', p: '3 px', v: 'stroke:4' }] },
   { id: 'ecken', l: 'Ecken', t: 'one', satz: 'Ecken und Linienenden: {}.', o: [{ t: 'rund', p: 'abgerundet', v: 'corner:rund' }, { t: 'eckig', p: 'eckig', v: 'corner:eckig' }] },
   { id: 'farbe', l: 'Farbe', t: 'one', satz: 'Farbe: {}.', farbwahl: true, eph: 'zum Beispiel Dunkelblau #1A3A5C', o: [
     { t: 'anpassbar', p: 'eine Farbe über currentColor, damit sie sich anpassen lässt', v: 'pal:#1F2125,#8A8A8A' }, { t: 'Schwarz und Gelb', p: 'Schwarz und Gelb #FFCC03', v: 'pal:#1F2125,#FFCC03' },
-    { t: 'Blau', p: 'Dunkelblau #1E3A5F', v: 'pal:#1E3A5F' }, { t: 'Signalrot', p: 'Signalrot #D7263D wie Sicherheitszeichen', v: 'pal:#D7263D,#FFFFFF' }, { t: 'Grün', p: 'Rettungsgrün #009A44 wie Rettungszeichen', v: 'pal:#009A44,#FFFFFF' } ] },
+    { t: 'Blau', p: 'Dunkelblau #1E3A5F', v: 'pal:#1E3A5F' }, { t: 'Rot', p: 'kräftiges Rot #D7263D', v: 'pal:#D7263D,#FFFFFF' }, { t: 'Grün', p: 'sattes Grün #009A44', v: 'pal:#009A44,#FFFFFF' } ] },
   { id: 'groesse', l: 'Größe', t: 'one', satz: 'Raster: {}.', o: [{ t: '24', p: 'viewBox 0 0 24 24' }, { t: '48', p: 'viewBox 0 0 48 48' }, { t: '64', p: 'viewBox 0 0 64 64' }] },
 ], ende: 'Gib nur den SVG-Code aus, ohne Erklärung. Keine eingebetteten Bilder, keine Schriften, so wenige Pfade wie möglich.' },
 { id: 'logo', kat: 'bilder', name: 'Logo-Ideen', kurz: 'Entwürfe als Startpunkt', ber: ['marketing'], w: W.bild, d: 'frei', ohneSchalter: true,
   tipp: 'Die Entwürfe sind ein Startpunkt für die Richtung. Für den echten Einsatz eine Gestalterin die Richtung sauber als Vektor zeichnen lassen und die Markenrechte prüfen.',
   start: 'Entwirf Ideen für ein Logo.', b: [
   { id: 'name', l: 'Name', t: 'text', satz: 'Name: {}.', ph: 'Name der Firma oder des Projekts', pflicht: true },
-  { id: 'branche', l: 'Branche', t: 'text', satz: 'Branche: {}.', ph: 'zum Beispiel Veranstaltungssicherheit' },
+  { id: 'branche', l: 'Branche', t: 'text', satz: 'Branche: {}.', ph: 'zum Beispiel Blumenladen' },
   { id: 'art', l: 'Art', t: 'one', satz: 'Art: {}.', o: [
     { t: 'Schriftzug', p: 'nur Schriftzug (Wortmarke)', v: 'logo:wort' }, { t: 'Symbol', p: 'nur Symbol (Bildmarke)', v: 'logo:bild' }, { t: 'Symbol und Schrift', p: 'Symbol mit Schriftzug', v: 'logo:kombi' },
     { t: 'Emblem', p: 'Emblem, Schrift in einer Form wie einem Siegel', v: 'logo:emblem' }, { t: 'Buchstabe', p: 'Monogramm aus den Anfangsbuchstaben', v: 'logo:buchst' }, { t: 'Figur', p: 'freundliche Figur als Maskottchen', v: 'logo:maskott' } ] },
@@ -387,7 +385,7 @@ const ROH: RohFall[] = [
 { id: 'clip', kat: 'video', name: 'Kurzvideo generieren', kurz: 'kurze Szene für Social Media', ber: ['marketing'], w: W.video, d: 'frei', ohneSchalter: true,
   tipp: 'Eine Szene, eine Kamerabewegung: Mehr schaffen die Werkzeuge in wenigen Sekunden nicht sauber. Für einen längeren Film mehrere Clips erzeugen und schneiden.',
   start: 'Erstelle ein kurzes Video.', b: [
-  { id: 'szene', l: 'Szene', t: 'area', satz: 'Szene: {}.', ph: 'Was passiert? Zum Beispiel: Ein Festivalgelände füllt sich bei Sonnenuntergang, Menschen strömen durch den Einlass.', pflicht: true },
+  { id: 'szene', l: 'Szene', t: 'area', satz: 'Szene: {}.', ph: 'Was passiert? Zum Beispiel: Ein Café öffnet am Morgen, Sonnenlicht fällt durch die Fenster, die ersten Gäste kommen herein.', pflicht: true },
   { id: 'kamera', l: 'Kamera', t: 'one', satz: 'Kamera: {}.', o: [
     { t: 'steht still', p: 'Kamera steht still auf einem Stativ', v: 'cam:still' }, { t: 'Zoom hinein', p: 'langsame Fahrt nach vorn auf das Motiv zu', v: 'cam:zoom' },
     { t: 'Drohnen\u00ADflug', p: 'Drohnenflug von oben über die Szene', v: 'cam:drohne' }, { t: 'Schwenk', p: 'ruhiger Schwenk von links nach rechts', v: 'cam:schwenk' },
@@ -401,7 +399,7 @@ const ROH: RohFall[] = [
 ] },
 { id: 'skript', kat: 'video', name: 'Skript für ein Erklärvideo', kurz: 'Sprechertext mit Bildideen', ber: ['marketing', 'personal'], w: W.text, d: 'frei',
   start: 'Schreibe ein Skript für ein Erklärvideo.', b: [
-  { id: 'thema', l: 'Thema', t: 'text', satz: 'Thema: {}.', ph: 'zum Beispiel So läuft ein Sicherheitskonzept bei uns ab', pflicht: true },
+  { id: 'thema', l: 'Thema', t: 'text', satz: 'Thema: {}.', ph: 'zum Beispiel So läuft die Einarbeitung bei uns ab', pflicht: true },
   { id: 'laenge', l: 'Länge', t: 'one', satz: 'Länge: {}.', o: ['30 Sekunden', '60 Sekunden', '3 Minuten'] },
   { id: 'fuer', l: 'Für wen', t: 'one', eigen: true, satz: 'Zielgruppe: {}.', o: ['Kunden', 'neue Mitarbeitende', 'Öffentlichkeit'] },
   { id: 'aufbau', l: 'Aufbau', t: 'multi', satz: 'Aufbau: {}.', def: [0, 1, 2, 3], o: ['Einstieg, der neugierig macht', 'Problem', 'Lösung', 'Aufruf am Ende'] },
@@ -419,7 +417,7 @@ const ROH: RohFall[] = [
 { id: 'recherche', kat: 'recherche', name: 'Thema recherchieren', kurz: 'mit Quellen und Links', ber: ['fachlich', 'marketing', 'vertrieb'], w: W.recherche, d: 'frei',
   tipp: 'Öffne zwei, drei der genannten Quellen selbst. KI-Recherchen verwechseln manchmal Jahreszahlen oder Bundesländer.',
   start: 'Recherchiere im Internet zu folgendem Thema.', b: [
-  { id: 'thema', l: 'Thema', t: 'area', satz: 'Thema: {}.', ph: 'zum Beispiel Neue Vorgaben für Großveranstaltungen in Berlin seit 2025', pflicht: true },
+  { id: 'thema', l: 'Thema', t: 'area', satz: 'Thema: {}.', ph: 'zum Beispiel Pflicht zur E-Rechnung für kleine Unternehmen seit 2025', pflicht: true },
   { id: 'tiefe', l: 'Tiefe', t: 'one', satz: 'Tiefe: {}.', o: [{ t: 'Überblick', p: 'ein kurzer Überblick' }, { t: 'gründlich', p: 'gründlich, nutze die tiefe Recherche' }] },
   { id: 'quellen', l: 'Quellen', t: 'multi', satz: 'Bevorzugte Quellen: {}.', def: [0], o: ['offizielle Stellen und Behörden', 'Fachverbände', 'aktuelle Nachrichten', 'Studien'] },
   { id: 'zeit', l: 'Zeitraum', t: 'one', satz: 'Zeitraum: {}.', o: ['letzte 12 Monate', 'letzte 3 Jahre', 'egal'] },
@@ -429,12 +427,12 @@ const ROH: RohFall[] = [
 { id: 'dokument', kat: 'unterlagen', name: 'Dokument befragen', kurz: 'Antworten aus PDFs, mit Fundstelle', ber: ['fachlich', 'verwaltung'], w: W.dokument, d: 'business',
   start: 'Beantworte meine Frage zum hochgeladenen Dokument.', b: [
   { id: 'art', l: 'Dokument', t: 'one', eigen: true, satz: 'Dokument: {}.', o: ['Verordnung oder Norm', 'Vertrag', 'Bescheid', 'Bericht', 'Handbuch'] },
-  { id: 'frage', l: 'Deine Frage', t: 'area', satz: 'Frage: {}', ph: 'zum Beispiel Welche Mindestbreite gilt für Rettungswege?', pflicht: true },
+  { id: 'frage', l: 'Deine Frage', t: 'area', satz: 'Frage: {}', ph: 'zum Beispiel Wie lange muss ich Rechnungen aufbewahren?', pflicht: true },
   { id: 'form', l: 'Antwort', t: 'one', satz: 'Antwort: {}.', o: ['kurz in zwei Sätzen', 'ausführlich', 'als Tabelle'] },
 ], ende: 'Antworte nur auf Basis des Dokuments und nenne die Fundstelle (Seite, Abschnitt). Steht etwas nicht drin, schreib „nicht enthalten“.' },
 { id: 'vergleich', kat: 'recherche', name: 'Optionen vergleichen', kurz: 'Anbieter, Produkte, Wege', ber: ['verwaltung', 'vertrieb', 'fachlich'], w: W.recherche, d: 'frei',
   start: 'Vergleiche die folgenden Optionen.', b: [
-  { id: 'was', l: 'Optionen', t: 'area', satz: 'Optionen: {}.', ph: 'zum Beispiel drei Anbieter für Funkgeräte: …', pflicht: true },
+  { id: 'was', l: 'Optionen', t: 'area', satz: 'Optionen: {}.', ph: 'zum Beispiel drei Anbieter für Telefonanlagen: …', pflicht: true },
   { id: 'krit', l: 'Kriterien', t: 'multi', eigen: true, satz: 'Kriterien: {}.', def: [0, 1], o: ['Preis', 'Qualität', 'Aufwand', 'Risiko', 'Datenschutz'] },
   { id: 'form', l: 'Ergebnis', t: 'one', satz: 'Form: {}.', o: ['Tabelle', 'Pro und Contra je Option'] },
   { id: 'empf', l: 'Empfehlung', t: 'one', satz: 'Empfehlung: {}.', o: [{ t: 'mit Empfehlung', p: 'gib am Ende eine begründete Empfehlung' }, { t: 'ohne', p: 'keine, nur der Vergleich' }] },
@@ -467,7 +465,7 @@ const ROH: RohFall[] = [
 { id: 'angebote', kat: 'unterlagen', name: 'Angebote vergleichen', kurz: 'Leistungen, Preise, Ausschlüsse nebeneinander', ber: ['verwaltung', 'vertrieb'], w: W.dokument, d: 'business',
   tipp: 'Lade alle Angebote in einem Chat hoch und benenne die Dateien vorher eindeutig, etwa „Angebot A Muster GmbH“.',
   start: 'Vergleiche die hochgeladenen Angebote.', b: [
-  { id: 'was', l: 'Worum es geht', t: 'text', satz: 'Es geht um: {}.', ph: 'zum Beispiel Funkgeräte für 40 Ordner, Miete für drei Tage', pflicht: true },
+  { id: 'was', l: 'Worum es geht', t: 'text', satz: 'Es geht um: {}.', ph: 'zum Beispiel Laptops für 12 Mitarbeitende, Leasing für drei Jahre', pflicht: true },
   { id: 'krit', l: 'Vergleichen', t: 'multi', satz: 'Vergleiche: {}.', def: [0, 1, 2, 3], o: ['Leistungsumfang', 'Preis gesamt und je Einheit', 'was nicht enthalten ist', 'Fristen und Termine', 'Zahlungsbedingungen', 'Haftung und Storno'] },
   { id: 'form', l: 'Ergebnis', t: 'one', satz: 'Form: {}.', o: [{ t: 'Tabelle', p: 'Tabelle mit einer Spalte je Angebot' }, { t: 'Tabelle und Fazit', p: 'Tabelle mit einer Spalte je Angebot und ein kurzes Fazit' }] },
   { id: 'extra', l: 'Extras', t: 'multi', satz: 'Außerdem: {}.', def: [0], o: [{ t: 'Rückfragen sammeln', p: 'liste am Ende auf, was ich bei jedem Anbieter noch nachfragen sollte' }, { t: 'Empfehlung', p: 'gib eine begründete Empfehlung' }] },
@@ -512,8 +510,8 @@ const ROH: RohFall[] = [
 { id: 'auswerten', kat: 'tabellen', name: 'Tabelle oder Umfrage auswerten', kurz: 'eigene Fragen an die Daten, mit Diagramm', ber: ['verwaltung', 'vertrieb', 'marketing', 'fachlich'], w: W.tabelle, d: 'business',
   tipp: 'Frag zuerst: „Beschreib mir die Tabelle. Welche Spalten, wie viele Zeilen, was fällt auf?“ Dann siehst du, ob die KI die Daten richtig verstanden hat.',
   start: 'Werte die hochgeladene Tabelle aus.', b: [
-  { id: 'daten', l: 'Daten', t: 'one', satz: 'Daten: {}.', o: ['Umsätze', 'Umfrage', 'Besucherzahlen', 'Einsatzzeiten', 'Kosten'] },
-  { id: 'frage', l: 'Deine Fragen', t: 'area', satz: 'Meine Fragen:\n{}', ph: 'zum Beispiel: Welche Veranstaltungen hatten die meisten Einsatzstunden pro Gast? Wie hat sich das seit 2024 entwickelt?', pflicht: true },
+  { id: 'daten', l: 'Daten', t: 'one', satz: 'Daten: {}.', o: ['Umsätze', 'Umfrage', 'Webseitenbesuche', 'Arbeitszeiten', 'Kosten'] },
+  { id: 'frage', l: 'Deine Fragen', t: 'area', satz: 'Meine Fragen:\n{}', ph: 'zum Beispiel: Welche Produkte bringen den meisten Umsatz pro Kunde? Wie hat sich das seit 2024 entwickelt?', pflicht: true },
   { id: 'extra', l: 'Extras', t: 'multi', satz: 'Außerdem: {}.', def: [0], o: [{ t: 'Diagramm', p: 'zeig das Wichtigste in einem Diagramm' }, { t: 'Auffälligkeiten', p: 'nenne Ausreißer und mögliche Fehler in den Daten' }, { t: 'Freitexte zusammenfassen', p: 'fasse Freitextantworten nach Themen zusammen' }] },
   { id: 'aus', l: 'Ausgabe', t: 'one', satz: 'Ausgabe: {}.', o: [{ t: 'im Chat', p: 'kurze Auswertung hier im Chat' }, { t: 'Excel-Datei', p: 'Excel-Datei mit Formeln und Diagramm' }, { t: 'Folie', p: 'eine PowerPoint-Folie' }] },
 ], ende: 'Rechne mit Code oder Formeln, nicht im Kopf. Beschreib kurz, wie du gerechnet hast, damit ich es nachprüfen kann.' },
@@ -522,7 +520,7 @@ const ROH: RohFall[] = [
 { id: 'ideen', kat: 'planen', name: 'Brainstorming', kurz: 'viele Ideen in kurzer Zeit', ber: ['marketing', 'vertrieb', 'personal'], w: W.text, d: 'frei',
   tipp: 'Die ersten Ideen sind oft die naheliegenden. Frag nach: „Noch zehn, aber keine davon darf ähnlich sein wie die bisherigen.“',
   start: 'Sammle Ideen.', b: [
-  { id: 'thema', l: 'Thema', t: 'area', satz: 'Thema: {}.', ph: 'zum Beispiel Wie gewinnen wir mehr Aufträge von Stadtfesten?', pflicht: true },
+  { id: 'thema', l: 'Thema', t: 'area', satz: 'Thema: {}.', ph: 'zum Beispiel Wie gewinnen wir mehr Stammkunden?', pflicht: true },
   { id: 'anzahl', l: 'Anzahl', t: 'one', satz: 'Anzahl: {}.', o: ['10', '20', '30'] },
   { id: 'richtung', l: 'Richtung', t: 'one', satz: 'Richtung: {}.', o: ['naheliegend und schnell umsetzbar', 'ungewöhnlich', 'gemischt'] },
   { id: 'methode', l: 'Methode', t: 'one', def: null, satz: 'Methode: {}.', o: [
@@ -538,7 +536,7 @@ const ROH: RohFall[] = [
 ] },
 { id: 'agenda', kat: 'planen', name: 'Meeting-Agenda', kurz: 'Ablauf mit Zeiten und Zielen', ber: ['verwaltung', 'personal'], w: W.text, d: 'frei',
   start: 'Erstelle eine Agenda für ein Meeting.', b: [
-  { id: 'anlass', l: 'Anlass', t: 'text', satz: 'Anlass: {}.', ph: 'zum Beispiel Abstimmung mit Veranstalter und Ordnungsamt', pflicht: true },
+  { id: 'anlass', l: 'Anlass', t: 'text', satz: 'Anlass: {}.', ph: 'zum Beispiel Abstimmung mit einem neuen Lieferanten', pflicht: true },
   { id: 'dauer', l: 'Dauer', t: 'one', satz: 'Dauer: {}.', o: ['30 Minuten', '60 Minuten', '2 Stunden'] },
   { id: 'ziel', l: 'Ziel', t: 'one', eigen: true, satz: 'Ziel: {}.', o: ['Entscheidungen treffen', 'informieren', 'Ideen sammeln', 'Aufgaben verteilen'] },
   { id: 'form', l: 'Form', t: 'one', satz: 'Form: {}.', o: ['Tabelle mit Zeit, Thema, Verantwortlich', 'Stichpunkte'] },
@@ -547,7 +545,7 @@ const ROH: RohFall[] = [
 { id: 'entscheidung', kat: 'planen', name: 'Entscheidungsvorlage', kurz: 'Optionen, Kriterien, Annahmen, offene Fragen', ber: ['verwaltung', 'fachlich', 'vertrieb'], w: W.text, d: 'business',
   tipp: 'Gib alles mit, was du schon weißt, auch Bauchgefühl. Die KI sortiert es, entscheiden müsst ihr.',
   start: 'Erstelle eine Entscheidungsvorlage.', b: [
-  { id: 'frage', l: 'Zu entscheiden', t: 'text', satz: 'Zu entscheiden: {}.', ph: 'zum Beispiel Kaufen wir eigene Absperrgitter oder mieten wir weiter?', pflicht: true },
+  { id: 'frage', l: 'Zu entscheiden', t: 'text', satz: 'Zu entscheiden: {}.', ph: 'zum Beispiel Kaufen wir eigene Firmenwagen oder leasen wir weiter?', pflicht: true },
   { id: 'optionen', l: 'Optionen und Wissen', t: 'area', satz: 'Optionen und was wir wissen:\n{}', ph: 'Stichpunkte zu jeder Option: Kosten, Erfahrungen, Bedenken' },
   { id: 'fuer', l: 'Für wen', t: 'one', satz: 'Für: {}.', o: ['Geschäftsführung', 'Team', 'Kunde', 'Gremium'] },
   { id: 'teile', l: 'Abschnitte', t: 'multi', satz: 'Abschnitte: {}.', def: [0, 1, 2, 3], o: ['Ausgangslage', 'Optionen mit Vor- und Nachteilen', 'Kriterien und Bewertung', 'offene Fragen und Annahmen', 'Empfehlung', 'nächste Schritte'] },
@@ -574,14 +572,14 @@ const ROH: RohFall[] = [
   { id: 'thema', l: 'Thema', t: 'text', satz: 'Thema: {}.', ph: 'zum Beispiel Was regelt die Versammlungsstättenverordnung?', pflicht: true },
   { id: 'wissen', l: 'Dein Vorwissen', t: 'one', satz: 'Mein Vorwissen: {}.', o: ['keins', 'etwas', { t: 'gut', p: 'gut, ich will tiefer einsteigen' }] },
   { id: 'art', l: 'Erklären mit', t: 'multi', satz: 'Erkläre mit: {}.', def: [0, 1], o: ['einfachen Worten', 'einem Beispiel aus meinem Alltag', 'einem Vergleich', 'den wichtigsten Begriffen', 'typischen Missverständnissen'] },
-  { id: 'kontext', l: 'Dein Arbeitsalltag', t: 'text', satz: 'Mein Arbeitsalltag: {}.', ph: 'zum Beispiel Ich plane Sicherheitskonzepte für Stadtfeste' },
+  { id: 'kontext', l: 'Dein Arbeitsalltag', t: 'text', satz: 'Mein Arbeitsalltag: {}.', ph: 'zum Beispiel Ich betreue Kundenprojekte in einer Werbeagentur' },
   { id: 'form', l: 'Form', t: 'one', satz: 'Form: {}.', o: [{ t: 'kurz', p: 'kurz, in fünf Sätzen' }, { t: 'Schritt für Schritt', p: 'Schritt für Schritt, und frag nach jedem Schritt, ob ich es verstanden habe' }] },
 ], ende: 'Wenn du dir bei etwas nicht sicher bist, sag es. Nenne zum Schluss eine Quelle, in der ich nachlesen kann.' },
 { id: 'gespraech-vor', kat: 'lernen', name: 'Gespräch vorbereiten', kurz: 'Kundentermin oder schwieriges Gespräch', ber: ['vertrieb', 'personal'], w: W.text, d: 'business',
   tipp: 'Danach gleich üben: Unter „Gespräch üben“ spielt die KI dein Gegenüber.',
   start: 'Hilf mir, ein Gespräch vorzubereiten.', b: [
   { id: 'art', l: 'Gespräch', t: 'one', satz: 'Gespräch: {}.', o: ['Kundentermin', 'Preisverhandlung', 'Kritik ansprechen', 'Mitarbeitergespräch', 'Absage überbringen'] },
-  { id: 'mit', l: 'Gegenüber', t: 'text', satz: 'Gegenüber: {}.', ph: 'zum Beispiel Einkaufsleiter eines Veranstalters, eher skeptisch' },
+  { id: 'mit', l: 'Gegenüber', t: 'text', satz: 'Gegenüber: {}.', ph: 'zum Beispiel Einkaufsleiter eines Großkunden, eher skeptisch' },
   { id: 'ziel', l: 'Dein Ziel', t: 'text', satz: 'Mein Ziel: {}.', ph: 'zum Beispiel Auftrag für das Sommerfest sichern, Preis nicht unter 18.000 €', pflicht: true },
   { id: 'teile', l: 'Vorbereiten', t: 'multi', satz: 'Bereite vor: {}.', def: [0, 1, 2], o: ['Einstieg in zwei Sätzen', 'wichtige Fragen an das Gegenüber', 'mögliche Einwände mit Antworten', 'Formulierungen für heikle Stellen', 'Plan B, falls es nicht klappt'] },
 ], ende: 'Halte es kurz genug für einen Spickzettel auf einer Seite.' },
@@ -602,7 +600,7 @@ const ROH: RohFall[] = [
   start: 'Erstelle aus den hochgeladenen Unterlagen Material zum Lernen.', b: [
   { id: 'art', l: 'Form', t: 'one', satz: 'Form: {}.', o: [{ t: 'Lernkarten', p: 'Lernkarten mit Frage und Antwort' }, { t: 'Quiz', p: 'ein Quiz mit Mehrfachauswahl' }, { t: 'im Chat abfragen', p: 'frag mich im Chat ab, eine Frage nach der anderen' }] },
   { id: 'anzahl', l: 'Anzahl', t: 'one', satz: 'Anzahl: {}.', o: ['10', '20', '30'] },
-  { id: 'fuer', l: 'Für wen', t: 'one', satz: 'Für: {}.', o: ['mich selbst', 'neue Mitarbeitende', 'Aushilfen vor dem Einsatz'] },
+  { id: 'fuer', l: 'Für wen', t: 'one', satz: 'Für: {}.', o: ['mich selbst', 'neue Mitarbeitende', 'Aushilfen vor dem ersten Tag'] },
   { id: 'schwer', l: 'Schwierigkeit', t: 'one', satz: 'Schwierigkeit: {}.', o: ['Grundlagen', 'gemischt', 'anspruchsvoll'] },
 ], ende: 'Nutze nur Inhalte aus den Unterlagen und nenne zu jeder Antwort die Fundstelle.' },
 
@@ -610,8 +608,8 @@ const ROH: RohFall[] = [
 { id: 'rechner', kat: 'helfer', name: 'Rechner bauen', kurz: 'Kosten, Mengen, Personalbedarf', ber: ['vertrieb', 'verwaltung', 'fachlich'], w: W.app, d: 'frei', profi: true,
   tipp: 'Rechne zwei, drei Fälle von Hand nach, bevor du dich auf den Rechner verlässt.',
   start: 'Baue einen kleinen interaktiven Rechner als einzelne HTML-Datei.', b: [
-  { id: 'zweck', l: 'Er berechnet', t: 'text', satz: 'Er berechnet: {}.', ph: 'zum Beispiel Anzahl Ordner aus Besucherzahl und Fläche', pflicht: true },
-  { id: 'eingaben', l: 'Eingaben und Regeln', t: 'area', satz: 'Eingaben und Regeln:\n{}', ph: 'Welche Werte gibt man ein, wie wird gerechnet? Zum Beispiel: 1 Ordner je 250 Gäste, mindestens 4' },
+  { id: 'zweck', l: 'Er berechnet', t: 'text', satz: 'Er berechnet: {}.', ph: 'zum Beispiel Angebotspreis aus Stunden, Stundensatz und Material', pflicht: true },
+  { id: 'eingaben', l: 'Eingaben und Regeln', t: 'area', satz: 'Eingaben und Regeln:\n{}', ph: 'Welche Werte gibt man ein, wie wird gerechnet? Zum Beispiel: Stunden mal 85 Euro, plus Material, plus 19 % Mehrwertsteuer' },
   { id: 'extra', l: 'Extras', t: 'multi', satz: 'Außerdem: {}.', def: [0], o: [{ t: 'Rechenweg zeigen', p: 'zeig unter dem Ergebnis, wie gerechnet wurde' }, { t: 'Druckansicht', p: 'mit sauberer Druckansicht' }, { t: 'Firmenfarben', p: 'in unseren Farben: [FARBEN]' }, { t: 'Ergebnis kopieren', p: 'mit einem Knopf zum Kopieren des Ergebnisses' }] },
 ], ende: 'Alles in einer Datei, ohne Installation und ohne Daten ins Internet zu senden. Bau zuerst eine einfache Version, die ich testen kann.' },
 { id: 'tool', kat: 'helfer', name: 'Formular oder Mini-Werkzeug', kurz: 'Abfrage, Liste, kleine Infoseite', ber: ['verwaltung', 'personal', 'marketing'], w: W.app, d: 'frei', profi: true,
@@ -628,34 +626,6 @@ const ROH: RohFall[] = [
   { id: 'details', l: 'Details', t: 'area', satz: 'Details:\n{}', ph: 'zum Beispiel: Alle PDFs im Ordner sollen heißen Datum_Kunde_Thema.pdf', pflicht: true },
   { id: 'system', l: 'Dein Rechner', t: 'one', satz: 'Mein Rechner: {}.', o: ['Windows', 'Mac'] },
 ], ende: 'Erklär mir Schritt für Schritt, wie ich es ausführe, als hätte ich das noch nie gemacht. Das Skript löscht nichts und zeigt vorher an, was es tun würde.' },
-
-/* ---------------- PAKET SICHERHEITSKONZEPTE ---------------- */
-{ id: 'sk-gliederung', kat: 'sicherheit', name: 'Gliederung und Textbausteine', kurz: 'aus abgeschlossenen Konzepten', ber: ['fachlich'], w: W.text, d: 'business',
-  start: 'Du bist erfahren in der Erstellung von Sicherheitskonzepten für Großveranstaltungen.', b: [
-  { id: 'unterlagen', l: 'Unterlagen', t: 'one', eigen: true, satz: 'Anbei: {}.', o: ['zwei abgeschlossene Konzepte mit Platzhaltern', 'ein Konzept und unsere Mustergliederung'] },
-  { id: 'aufgabe', l: 'Aufgabe', t: 'multi', satz: 'Aufgabe: {}.', def: [0, 1], o: ['leite eine Mustergliederung ab', 'markiere wiederverwendbare Textbausteine', 'markiere, was immer projektspezifisch ist'] },
-  { id: 'form', l: 'Ergebnis', t: 'one', satz: 'Format: {}.', o: ['Tabelle mit Abschnitt, Zweck, wiederverwendbar ja oder nein, Hinweis', 'Gliederung als Word-Datei'] },
-] },
-{ id: 'sk-auflagen', kat: 'sicherheit', name: 'Auflagen abgleichen', kurz: 'Bescheid gegen Konzeptentwurf', ber: ['fachlich'], w: W.text, d: 'business',
-  start: 'Du bist erfahren in Sicherheitskonzepten.', b: [
-  { id: 'unterlagen', l: 'Unterlagen', t: 'one', eigen: true, satz: 'Anbei: {}.', o: [{ t: 'Bescheid und Entwurf', p: 'der Auflagenbescheid für [VERANSTALTUNG] und unser Konzeptentwurf' }, { t: 'nur Bescheid', p: 'der Auflagenbescheid für [VERANSTALTUNG]' }] },
-  { id: 'ergebnis', l: 'Ergebnis', t: 'one', satz: 'Aufgabe: {}.', o: [
-    { t: 'Tabelle', p: 'Liste jede Auflage mit Fundstelle auf und prüfe, ob und wo unser Entwurf sie erfüllt. Tabelle mit Auflage, Fundstelle, erfüllt (ja, teilweise, nein), Stelle im Konzept' },
-    { t: 'offene Punkte', p: 'Liste nur die Auflagen, die unser Entwurf noch nicht erfüllt' },
-    { t: 'Mail an Behörde', p: 'Entwirf eine Rückfrage an die Behörde zu unklaren Auflagen' } ] },
-  { id: 'aus', l: 'Ausgabe als', t: 'one', satz: 'Ausgabe: {}.', o: [{ t: 'im Chat', p: 'direkt hier im Chat' }, { t: 'Excel-Datei', p: 'als Excel-Datei' }, { t: 'Word-Datei', p: 'als Word-Datei' }] },
-], ende: 'Schreib „unklar“, wenn du eine Auflage nicht sicher zuordnen kannst.' },
-{ id: 'sk-sparring', kat: 'sicherheit', name: 'Gefährdungs-Sparring', kurz: 'die KI als kritische Kollegin', ber: ['fachlich'], w: W.text, d: 'business',
-  start: 'Hier ist unsere Gefährdungsanalyse.', b: [
-  { id: 'veranst', l: 'Veranstaltung', t: 'text', satz: 'Veranstaltung: {}.', ph: 'Art, Größe, Gelände, Jahreszeit, zum Beispiel Stadtfest, 40.000 Gäste, Innenstadt, Juli', pflicht: true },
-  { id: 'fokus', l: 'Worauf achten', t: 'multi', satz: 'Achte besonders auf: {}.', def: [0, 1], o: ['fehlende Gefährdungen', 'Bewertungen, die du hinterfragen würdest', 'Wetter', 'Personenströme', 'An- und Abreise'] },
-], ende: 'Geh die Analyse als kritische Kollegin durch und begründe jeden Punkt. Stell Fragen, wo dir Informationen fehlen. Wir entscheiden, was übernommen wird. Sicherheitskritische Details wie Zufahrtsschutz und Einsatztaktik sind bewusst nicht enthalten.' },
-{ id: 'sk-mail', kat: 'sicherheit', name: 'Korrespondenz mit Behörden', kurz: 'Mails an Behörden und Veranstalter', ber: ['fachlich', 'verwaltung'], w: W.text, d: 'business',
-  start: 'Entwirf eine Mail.', b: [
-  { id: 'an', l: 'An', t: 'one', eigen: true, satz: 'An: {}.', o: [{ t: 'Behörde', p: '[BEHÖRDE]' }, { t: 'Veranstalter', p: '[VERANSTALTER]' }, { t: 'Feuerwehr', p: 'die Feuerwehr' }, { t: 'Polizei', p: 'die Polizei' }] },
-  { id: 'punkt', l: 'Worum es geht', t: 'area', satz: 'Punkte:\n{}', ph: 'Stichpunkte', pflicht: true },
-  { id: 'ton', l: 'Ton', t: 'one', satz: 'Ton: {}.', o: ['sachlich, verbindlich, kollegial', 'förmlich', 'freundlich nachhakend'] },
-], ende: 'Höchstens 150 Wörter. Nutze Platzhalter für Namen und Termine.' },
 ];
 
 /* ============================================================
@@ -815,25 +785,13 @@ const ZUSATZ: Record<string, Zusatz> = {
   dateiskript: { such: 'automatisieren umbenennen powershell python ordner',
     pruef: ['An einer Kopie testen', 'Freigabe der IT klären'],
     weiter: [['Zeile für Zeile', 'Erklär mir jede Zeile des Skripts in einfachen Worten.'], ['Fehlermeldung', 'Ich bekomme diese Fehlermeldung: [FEHLER]. Was tun?']] },
-  'sk-gliederung': { such: 'sicherheitskonzept gliederung textbausteine vorlage',
-    pruef: ['Platzhalter statt echter Namen?', 'Projektspezifisches richtig erkannt?'],
-    weiter: [['Word-Vorlage', 'Mach aus der Gliederung eine Word-Vorlage mit Platzhaltern.'], ['Lücken', 'Welche Abschnitte fehlen im Vergleich zu üblichen Sicherheitskonzepten?']] },
-  'sk-auflagen': { such: 'auflagen bescheid abgleich behörde',
-    pruef: ['Jede Auflage im Bescheid nachlesen', '„unklar“-Stellen klären'],
-    weiter: [['Nur offene', 'Zeig nur die Auflagen, die noch nicht erfüllt sind.'], ['Rückfrage', 'Entwirf eine Rückfrage an die Behörde zu den unklaren Auflagen.']] },
-  'sk-sparring': { such: 'gefährdungsanalyse sparring risiko',
-    pruef: ['Welche Punkte übernehmt ihr fachlich begründet?'],
-    weiter: [['Tiefer', 'Geh beim Punkt [PUNKT] tiefer: Was müssten wir dafür noch wissen?'], ['Nach Dringlichkeit', 'Sortier deine Hinweise nach Dringlichkeit.']] },
-  'sk-mail': { such: 'behörde ordnungsamt feuerwehr polizei veranstalter',
-    pruef: ['Platzhalter ersetzt?', 'Zuständige Stelle richtig?'],
-    weiter: [['Förmlicher', 'Formulier die Mail etwas förmlicher.'], ['Kürzer', 'Kürz die Mail auf höchstens 80 Wörter.']] },
 };
 
 /* Schalter, die an fast jeden Prompt gehängt werden können */
 export const SCHALTER: Schalter[] = [
   { id: 'rueck', t: 'Erst Rückfragen', p: 'Stell mir zuerst bis zu drei Rückfragen, bevor du loslegst.' },
   { id: 'quelle', t: 'Nur aus meinen Unterlagen', p: 'Antworte nur auf Basis meiner Unterlagen und nenne die Fundstelle. Steht etwas nicht drin, schreib „nicht enthalten“.' },
-  { id: 'platz', t: 'Platzhalter lassen', p: 'Platzhalter in eckigen Klammern wie [VERANSTALTER] lässt du stehen.' },
+  { id: 'platz', t: 'Platzhalter lassen', p: 'Platzhalter in eckigen Klammern wie [NAME] lässt du stehen.' },
 ];
 
 export const DATEN: Record<'frei' | 'business', { t: string }> = {

@@ -24,14 +24,14 @@ describe('Beispiel-Flows', () => {
 	});
 	it('gemeinsame Felder landen im Prompt', () => {
 		const flow = BEISPIEL_FLOWS.find((f) => f.id === 'b-kunde')!;
-		const lauf = { ...leererLauf(), werte: { firma: 'Stadtwerke Musterstadt', ziel: 'Auftrag für das Sommerfest' } };
+		const lauf = { ...leererLauf(), werte: { firma: 'Stadtwerke Musterstadt', ziel: 'Rahmenvertrag für die Wartung' } };
 		const f1 = fall('firma');
 		const t1 = promptText(f1, ausJson(f1, schrittZustand(flow, 's1', f1, lauf)), SCHALTER);
 		expect(t1).toContain('Stadtwerke Musterstadt');
 		const f2 = fall('gespraech-vor');
 		const t2 = promptText(f2, ausJson(f2, schrittZustand(flow, 's2', f2, lauf)), SCHALTER);
 		expect(t2).toContain('Stadtwerke Musterstadt');
-		expect(t2).toContain('Auftrag für das Sommerfest');
+		expect(t2).toContain('Rahmenvertrag für die Wartung');
 	});
 	it('Feldwert in einer Auswahl mit eigenem Text', () => {
 		const flow = BEISPIEL_FLOWS.find((f) => f.id === 'b-kunde')!;

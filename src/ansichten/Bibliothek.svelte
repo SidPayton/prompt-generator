@@ -66,7 +66,7 @@
 						<span class="n">{anzahl(k.id)}</span>
 					</button>
 				{/each}
-				<p class="label pk">[ pakete ]</p>
+				{#if PAKETE.length}<p class="label pk">[ pakete ]</p>{/if}
 				{#each PAKETE as k (k.id)}
 					<button type="button" class="kat" aria-current={kat === k.id} onclick={() => (kat = k.id)}>{k.name}<span class="n">{anzahl(k.id)}</span></button>
 				{/each}
